@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-03T09:15:00Z",
+  "collector": {"state":"degraded","last_success_at":"2026-12-03T09:14:30Z"},
+  "devices": [
+    {"id":"alpha","display_name":"Pixel 9 Pro / very-long-enrolled-device-name","state":"online","reservation":{"state":"none"},"metrics":{"memory_available_bytes":{"value":5451460608,"observed_at":"2026-12-03T09:14:00Z","stale":false},"memory_total_bytes":{"value":8066486272,"observed_at":"2026-12-03T09:14:00Z","stale":false},"loaded_model":{"value":"SmolLM2-135M-Instruct-Q4_K_M.gguf","observed_at":"2026-12-03T09:14:00Z","stale":false}}},
+    {"id":"beta","display_name":"RedMagic 9","state":"online","reservation":{"state":"model_reserved","reason":"backupactive"},"metrics":{"memory_available_bytes":{"value":null,"observed_at":null,"stale":false},"memory_total_bytes":{"value":null,"observed_at":null,"stale":false}}},
+    {"id":"gamma","display_name":"Blackview","state":"unknown","reservation":{"state":"uncertain","reason":"admission pending"},"metrics":{"memory_available_bytes":{"value":2013265920,"observed_at":"2026-12-03T08:10:00Z","stale":true},"memory_total_bytes":{"value":8589934592,"observed_at":"2026-12-03T08:10:00Z","stale":true}}},
+    {"id":"delta","display_name":"OnePlus 8 Pro","state":"offline","reservation":{"state":"none"},"metrics":{}},
+    {"id":"epsilon","display_name":"Galaxy S24","state":"thermal_hold","reservation":{"state":"none"},"metrics":{}},
+    {"id":"zeta","display_name":"Nothing Phone","state":"online","reservation":{"state":"none"},"metrics":{}},
+    {"id":"eta","display_name":"Pixel 7","state":"online","reservation":{"state":"none"},"metrics":{}},
+    {"id":"theta","display_name":"Xiaomi 13","state":"unknown","reservation":{"state":"none"},"metrics":{}},
+    {"id":"iota","display_name":"Fairphone 5","state":"online","reservation":{"state":"none"},"metrics":{}},
+    {"id":"placeholder-a","display_name":"Flip4","state":"pending","reservation":{"state":"none"},"metrics":{}},
+    {"id":"placeholder-b","display_name":"LG V30","state":"pending","reservation":{"state":"none"},"metrics":{}},
+    {"id":"placeholder-c","display_name":"OnePlus 8","state":"pending","reservation":{"state":"none"},"metrics":{}}
+  ]
+}

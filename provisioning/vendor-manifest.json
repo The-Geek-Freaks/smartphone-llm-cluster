@@ -1,0 +1,62 @@
+{
+  "artifacts": [
+    {
+      "minSdk": 24,
+      "package": "com.termux",
+      "sha256": "e6265a57eb5ca363808488e3b01955958bed93bc0c8a0d281849b363b11027ec",
+      "file": "com.termux_1002.apk",
+      "signerCertificateSha256": "228fb2cfe90831c1499ec3ccaf61e96e8e1ce70766b9474672ce427334d41c42",
+      "url": "https://f-droid.org/repo/com.termux_1002.apk",
+      "bytes": 113880067,
+      "version": "0.118.3",
+      "targetSdk": 28
+    },
+    {
+      "minSdk": 24,
+      "package": "com.termux.api",
+      "sha256": "4497dbbf81906df52e59ed387a5223d225aa0de3aca817cc557a621e4dadda44",
+      "file": "com.termux.api_1002.apk",
+      "signerCertificateSha256": "228fb2cfe90831c1499ec3ccaf61e96e8e1ce70766b9474672ce427334d41c42",
+      "url": "https://f-droid.org/repo/com.termux.api_1002.apk",
+      "bytes": 3956196,
+      "version": "0.53.0",
+      "targetSdk": 28
+    },
+    {
+      "minSdk": 21,
+      "package": "com.termux.boot",
+      "sha256": "6f7cf9b94f539d3efd4af3544ff819947b49395275d8cfa7e5f80de14f3d9cf8",
+      "file": "com.termux.boot_1000.apk",
+      "signerCertificateSha256": "228fb2cfe90831c1499ec3ccaf61e96e8e1ce70766b9474672ce427334d41c42",
+      "url": "https://f-droid.org/repo/com.termux.boot_1000.apk",
+      "bytes": 26000,
+      "version": "0.8.1",
+      "targetSdk": 28
+    },
+    {
+      "minSdk": 26,
+      "package": "com.tailscale.ipn",
+      "sha256": "5a620e118c36a203bdde43ddd93ef4122ce2d8ab2f7ad59ec30b6bbf391e01d9",
+      "file": "tailscale-android-universal-1.104.7.apk",
+      "signerCertificateSha256": "5cdb295551bfe1a087fed6acda07141c6c929fa7c29bd273a7092813acc434bf",
+      "url": "https://dl.tailscale.com/stable/tailscale-android-universal-1.104.7.apk",
+      "bytes": 105727207,
+      "version": "1.104.7-tfb3b9b296-g226f029a3",
+      "targetSdk": 36
+    }
+  ],
+  "verification": "Local Android build-tools 36.0.0 apksigner verify --print-certs and aapt dump badging; hashes locally calculated, not independently checked against signed repository index.",
+  "notes": [
+    "F-Droid suggested Termux stable and matching plugin channel; never mix sources.",
+    "Tailscale standalone APK Android 8+; do not overwrite existing Play installation.",
+    "Minimum SDK is necessary but does not prove installation or runtime; Android 17 has not been tested.",
+    "Direct APKs do not provide F-Droid client update notifications."
+  ],
+  "sources": [
+    "https://f-droid.org/en/packages/com.termux/",
+    "https://f-droid.org/packages/com.termux.api/",
+    "https://f-droid.org/packages/com.termux.boot/",
+    "https://dl.tailscale.com/stable/"
+  ],
+  "date": "2026-12-02"
+}

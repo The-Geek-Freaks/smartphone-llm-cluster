@@ -1,0 +1,31 @@
+# Private state of a running cluster: registry, identities, lease tokens, credentials
+/state/
+# Model files are fetched, never committed
+/models/*
+!/models/README.md
+*.gguf
+
+# Python
+__pycache__/
+*.pyc
+.mypy_cache/
+
+# Android builds
+*.apk
+*.aab
+.gradle/
+.kotlin/
+build/
+local.properties
+*.keystore
+*.jks
+
+# Dashboard deployments made with deploy_batch.sh
+/dashboard/.stage-*/
+/dashboard/backend/rollback-*/
+
+# Editors and systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.woff2 binary
+*.jar binary
+# The DistAI patch must keep the line endings of the upstream files it quotes.
+distai/distai-cluster.patch -text

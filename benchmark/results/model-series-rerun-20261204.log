@@ -1,0 +1,17 @@
+#### Qwythos 9B Q4_K, cut-off tasks again 16:54:22
+16:54:25 starting llama-server-master with Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated-Q4_K.gguf, -t 4 mask f0, free before: MemAvailable: 12221904 kB
+16:54:45 ready, free now: MemAvailable: 7088556 kB
+16:59:12 battery 362 (start line 362)
+== Qwythos 9B Q4_K, cut-off tasks short probe 16:59:12 screen=Dozing pid=31246 cpuset=/ allowed=0-7 args: -np 1 -t 4 -tb 4 --cpu-strict 1 -C f0  thermal_status=0 battery_decidegC=362 freq_cap_khz cpu0/4/7: 1950000 2600000 3105000 31246   7  6.8;31314   6  1.1;31313   5  1.1;31312   4  1.1;31317   1  0.0; freq_now_khz: 820000 820000 820000 820000 2600000 2600000 2600000 3105000  decode tok/s 4.95 (24 tokens) | prompt tok/s 8.5 (8 tokens) 
+17:06:39 evaluation exit=0
+{'label': 'Qwythos 9B Q4_K, cut-off tasks', 'passed': 2, 'tasks': 2, 'errors': 0, 'decode_tps_median': 2.38, 'prompt_tps_median': 13.9, 'seconds_total': 440.9, 'output_tokens_total': 908}
+heat during the run: first 16:59:12 batt=362 th=0 cap=1950000/2600000/3105000 now=357000/700000 | last 17:06:27 batt=402 th=1 cap=1197000/910000/1164000 now=910000/1164000
+#### Inkling-2-Mini Mix-12G, cut-off tasks again 17:06:39
+17:06:42 starting llama-server-master with Inkling-2-Mini-abliterated-Mix-12G.gguf, -t 4 mask f0, free before: MemAvailable: 12092316 kB
+17:07:14 ready, free now: MemAvailable: 6790524 kB
+17:15:31 battery 362 (start line 362)
+== Inkling-2-Mini Mix-12G, cut-off tasks short probe 17:15:32 screen=Dozing pid=9908 cpuset=/ allowed=7 args: -np 1 -t 4 -tb 4 --cpu-strict 1 -C f0  thermal_status=0 battery_decidegC=362 freq_cap_khz cpu0/4/7: 1950000 2600000 3105000  9908   7  4.9;10770   7  0.0;10769   7  0.0;10676   6  0.2;10675   5  0.1; freq_now_khz: 955000 1098000 1098000 1098000 1221000 1221000 1221000 3105000  decode tok/s 2.30 (24 tokens) | prompt tok/s 1.6 (7 tokens) 
+17:34:50 evaluation exit=0
+{'label': 'Inkling-2-Mini Mix-12G, cut-off tasks', 'passed': 1, 'tasks': 2, 'errors': 0, 'decode_tps_median': 2.08, 'prompt_tps_median': 1.7, 'seconds_total': 1143.2, 'output_tokens_total': 2027}
+heat during the run: first 17:15:32 batt=362 th=0 cap=1950000/2600000/3105000 now=578000/700000 | last 17:34:35 batt=405 th=1 cap=1696000/1221000/1396000 now=1221000/1164000
+#### reruns done 17:34:50

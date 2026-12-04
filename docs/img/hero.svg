@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="Smartphone LLM cluster. Old phones as one inference rack: split a model, or balance whole copies." font-family='system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1626"/><stop offset="1" stop-color="#0b0b0b"/></linearGradient></defs>
+<rect width="1280" height="640" rx="24" fill="url(#g)"/>
+<rect x="842" y="72" width="34" height="74" rx="8" fill="#338ced" fill-opacity="0.05" stroke="#338ced" stroke-opacity="0.45"/>
+<rect x="848" y="132" width="22" height="4" rx="2" fill="#b6f34a" fill-opacity="0.75"/>
+<rect x="886" y="72" width="34" height="74" rx="8" fill="#338ced" fill-opacity="0.10" stroke="#338ced" stroke-opacity="0.45"/>
+<rect x="892" y="132" width="22" height="4" rx="2" fill="#b6f34a" fill-opacity="0.75"/>
+<rect x="930" y="72" width="34" height="74" rx="8" fill="#338ced" fill-opacity="0.10" stroke="#338ced" stroke-opacity="0.45"/>
+<rect x="936" y="132" width="22" height="4" rx="2" fill="#b6f34a" fill-opacity="0.75"/>
+<rect x="974" y="72" width="34" height="74" rx="8" fill="#338ced" fill-opacity="0.05" stroke="#338ced" stroke-opacity="0.45"/>
+<rect x="980" y="132" width="22" height="4" rx="2" fill="#b6f34a" fill-opacity="0.75"/>
+<rect x="1018" y="72" width="34" height="74" rx="8" fill="#338ced" fill-opacity="0.05" stroke="#338ced" stroke-opacity="0.45"/>
+<rect x="1024" y="132" width="22" height="4" rx="2" fill="#b6f34a" fill-opacity="0.75"/>
+<rect x="1062" y="72" width="34" height="74" rx="8" fill="#338ced" fill-opacity="0.05" stroke="#338ced" stroke-opacity="0.45"/>
+<rect x="1068" y="132" width="22" height="4" rx="2" fill="#b6f34a" fill-opacity="0.75"/>
+<rect x="1106" y="72" width="34" height="74" rx="8" fill="#338ced" fill-opacity="0.05" stroke="#338ced" stroke-opacity="0.45"/>
+<rect x="1112" y="132" width="22" height="4" rx="2" fill="#b6f34a" fill-opacity="0.75"/>
+<rect x="1150" y="72" width="34" height="74" rx="8" fill="#338ced" fill-opacity="0.10" stroke="#338ced" stroke-opacity="0.45"/>
+<rect x="1156" y="132" width="22" height="4" rx="2" fill="#b6f34a" fill-opacity="0.75"/>
+<rect x="1194" y="72" width="34" height="74" rx="8" fill="#338ced" fill-opacity="0.05" stroke="#338ced" stroke-opacity="0.45"/>
+<rect x="1200" y="132" width="22" height="4" rx="2" fill="#b6f34a" fill-opacity="0.75"/>
+<rect x="72" y="76" width="56" height="6" rx="3" fill="#338ced"/>
+<text x="72" y="128" fill="#9c9c9c" font-size="24" font-weight="600" letter-spacing="2">9 ANDROID PHONES · NO ROOT · WI-FI ONLY</text>
+<text x="72" y="222" fill="#ffffff" font-size="84" font-weight="700">Smartphone LLM cluster</text>
+<text x="72" y="282" fill="#cfd6df" font-size="29">Old phones as one inference rack: split a model, or balance whole copies.</text>
+<rect x="72" y="344" width="356" height="176" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.10"/>
+<text x="100" y="422" fill="#ffffff" font-size="64" font-weight="700">439–465</text>
+<text x="100" y="462" fill="#efefef" font-size="23" font-weight="600">tok/s from five copies</text>
+<text x="100" y="492" fill="#9c9c9c" font-size="20">139 tok/s one request at a time</text>
+<rect x="462" y="344" width="356" height="176" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.10"/>
+<text x="490" y="422" fill="#ffffff" font-size="64" font-weight="700">×4.2</text>
+<text x="490" y="462" fill="#efefef" font-size="23" font-weight="600">same phone, app in front</text>
+<text x="490" y="492" fill="#9c9c9c" font-size="20">35 → 145 tok/s, no root needed</text>
+<rect x="852" y="344" width="356" height="176" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.10"/>
+<text x="880" y="422" fill="#ffffff" font-size="64" font-weight="700">3.1 tok/s</text>
+<text x="880" y="462" fill="#efefef" font-size="23" font-weight="600">Mistral 7B over three phones</text>
+<text x="880" y="492" fill="#9c9c9c" font-size="20">1.0 tok/s before the fixes below</text>
+<text x="72" y="584" fill="#9c9c9c" font-size="21">llama.cpp RPC · DistAI · live dashboard with balancer, watchers and a layer planner · measured on real phones</text>
+</svg>

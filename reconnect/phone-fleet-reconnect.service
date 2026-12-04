@@ -1,0 +1,9 @@
+[Unit]
+Description=Rediscover enrolled wireless ADB phones
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -B %h/.local/share/phone-cluster/reconnect/reconnect.py --once
+TimeoutStartSec=30
+RuntimeMaxSec=30
+StandardOutput=null
+StandardError=journal

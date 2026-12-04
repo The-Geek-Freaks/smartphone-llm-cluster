@@ -1,0 +1,1105 @@
+{
+  "tick": 0,
+  "nodes": [
+    {
+      "id": "p-01",
+      "model": "Pixel 7",
+      "ramGb": 8,
+      "ramUsed": 0.56,
+      "cpu": 62,
+      "cores": [
+        35.05,
+        74.18,
+        79.25,
+        87.16,
+        50.07,
+        43.34,
+        78.77,
+        87.09
+      ],
+      "tempC": 41.4,
+      "battery": 88,
+      "charging": true,
+      "shareGb": 64,
+      "shareUsed": 0.72,
+      "roles": [
+        "LLM-Schichten",
+        "Docker"
+      ],
+      "solo": false,
+      "down": false,
+      "throttled": false,
+      "lowPower": false,
+      "watt": 4.61
+    },
+    {
+      "id": "p-02",
+      "model": "Galaxy S23",
+      "ramGb": 8,
+      "ramUsed": 0.44,
+      "cpu": 44,
+      "cores": [
+        21.51,
+        70.85,
+        71.67,
+        59.36,
+        47.65,
+        36.69,
+        64.23,
+        52.18
+      ],
+      "tempC": 37.8,
+      "battery": 74,
+      "charging": true,
+      "shareGb": 128,
+      "shareUsed": 0.58,
+      "roles": [
+        "Gateway",
+        "LLM-Schichten"
+      ],
+      "solo": false,
+      "down": false,
+      "throttled": false,
+      "lowPower": false,
+      "watt": 3.62
+    },
+    {
+      "id": "p-03",
+      "model": "OnePlus 11",
+      "ramGb": 16,
+      "ramUsed": 0.45,
+      "cpu": 84,
+      "cores": [
+        83.71,
+        69.66,
+        70.84,
+        83.84,
+        90.88,
+        81.71,
+        72.87,
+        83.51
+      ],
+      "tempC": 45.8,
+      "battery": 96,
+      "charging": true,
+      "shareGb": 160,
+      "shareUsed": 0.66,
+      "roles": [
+        "LLM-Schichten",
+        "Docker",
+        "Transkodierung"
+      ],
+      "solo": false,
+      "down": false,
+      "throttled": false,
+      "lowPower": false,
+      "watt": 5.82
+    },
+    {
+      "id": "p-04",
+      "model": "Xiaomi 13",
+      "ramGb": 12,
+      "ramUsed": 0.51,
+      "cpu": 37,
+      "cores": [
+        56.31,
+        63.62,
+        59.31,
+        22.91,
+        18.41,
+        29.59,
+        35.63,
+        64.9
+      ],
+      "tempC": 36.4,
+      "battery": 61,
+      "charging": false,
+      "shareGb": 96,
+      "shareUsed": 0.41,
+      "roles": [
+        "Phi-3.5 mini"
+      ],
+      "solo": true,
+      "down": false,
+      "throttled": false,
+      "lowPower": false,
+      "watt": 3.24
+    },
+    {
+      "id": "p-05",
+      "model": "Nothing Phone (2)",
+      "ramGb": 12,
+      "ramUsed": 0.68,
+      "cpu": 55,
+      "cores": [
+        55.14,
+        37.93,
+        31.65,
+        56.38,
+        71.25,
+        82.07,
+        56.74,
+        80.41
+      ],
+      "tempC": 40,
+      "battery": 83,
+      "charging": true,
+      "shareGb": 128,
+      "shareUsed": 0.63,
+      "roles": [
+        "LLM-Schichten",
+        "Docker"
+      ],
+      "solo": false,
+      "down": false,
+      "throttled": false,
+      "lowPower": false,
+      "watt": 4.22
+    },
+    {
+      "id": "p-06",
+      "model": "Fairphone 5",
+      "ramGb": 8,
+      "ramUsed": 0.34,
+      "cpu": 29,
+      "cores": [
+        35.38,
+        7.97,
+        31.55,
+        35.86,
+        37.24,
+        6.81,
+        8.48,
+        7.97
+      ],
+      "tempC": 34.8,
+      "battery": 100,
+      "charging": true,
+      "shareGb": 160,
+      "shareUsed": 0.57,
+      "roles": [
+        "Speicher-Pool",
+        "Sicherung"
+      ],
+      "solo": false,
+      "down": false,
+      "throttled": false,
+      "lowPower": false,
+      "watt": 2.8
+    },
+    {
+      "id": "p-07",
+      "model": "Galaxy S22",
+      "ramGb": 8,
+      "ramUsed": 0.55,
+      "cpu": 48,
+      "cores": [
+        27.01,
+        27.22,
+        46.66,
+        47.36,
+        65.59,
+        43.42,
+        46.28,
+        59.14
+      ],
+      "tempC": 38.6,
+      "battery": 24,
+      "charging": false,
+      "shareGb": 64,
+      "shareUsed": 0.69,
+      "roles": [
+        "Crawler",
+        "LLM-Schichten"
+      ],
+      "solo": false,
+      "down": false,
+      "throttled": false,
+      "lowPower": false,
+      "watt": 3.84
+    },
+    {
+      "id": "p-08",
+      "model": "Pixel 6a",
+      "ramGb": 6,
+      "ramUsed": 0.86,
+      "cpu": 18,
+      "cores": [
+        29.99,
+        5.89,
+        25.52,
+        4,
+        45.33,
+        4,
+        33.02,
+        33.48
+      ],
+      "tempC": 32.6,
+      "battery": 92,
+      "charging": true,
+      "shareGb": 48,
+      "shareUsed": 0.52,
+      "roles": [
+        "CI-Runner",
+        "LLM-Schichten"
+      ],
+      "solo": false,
+      "down": false,
+      "throttled": false,
+      "lowPower": false,
+      "watt": 2.19
+    }
+  ],
+  "total": [
+    47.86,
+    50.26,
+    48.38,
+    48.82,
+    56.64,
+    55.07,
+    49.72,
+    51.78,
+    57.01,
+    47.47,
+    49.91,
+    52.23,
+    49.21,
+    48.39,
+    42.97,
+    36.99,
+    41.2,
+    32.64,
+    35.53,
+    38.04,
+    38.72,
+    42.11,
+    36.52,
+    39.17,
+    39.92,
+    48.66,
+    44.43,
+    52.08,
+    55.17,
+    48.24,
+    58.19,
+    49.86,
+    54.38,
+    52.42,
+    48.21,
+    47.04,
+    51.01,
+    46.91,
+    43.6,
+    47
+  ],
+  "discovery": {
+    "pending": {
+      "id": "p-09",
+      "model": "OnePlus 12",
+      "ramGb": 16,
+      "shareGb": 192,
+      "via": "mDNS"
+    },
+    "note": "",
+    "canRescan": false
+  },
+  "lb": {
+    "strategy": "least",
+    "rps": 38,
+    "latencyMs": 420,
+    "queue": 3
+  },
+  "models": [
+    {
+      "id": "llama31-8b",
+      "name": "Llama 3.1 8B",
+      "meta": "Q4_K_M · 4,9 GB",
+      "layers": 32,
+      "mode": "shared",
+      "hosts": [
+        "p-01",
+        "p-02",
+        "p-03",
+        "p-05"
+      ],
+      "tokPerSec": 14.2,
+      "ramGb": 5.6,
+      "alt": {
+        "sharedHosts": [
+          "p-01",
+          "p-02",
+          "p-03",
+          "p-05"
+        ],
+        "soloHost": "p-03",
+        "tokShared": 14.2,
+        "tokSolo": 6.1
+      }
+    },
+    {
+      "id": "mistral-7b",
+      "name": "Mistral 7B",
+      "meta": "Q4_K_M · 4,4 GB",
+      "layers": 32,
+      "mode": "shared",
+      "hosts": [
+        "p-05",
+        "p-07",
+        "p-08"
+      ],
+      "tokPerSec": 12.8,
+      "ramGb": 5,
+      "alt": {
+        "sharedHosts": [
+          "p-05",
+          "p-07",
+          "p-08"
+        ],
+        "soloHost": "p-05",
+        "tokShared": 12.8,
+        "tokSolo": 6.6
+      }
+    },
+    {
+      "id": "phi35-mini",
+      "name": "Phi-3.5 mini",
+      "meta": "Q4_K_M · 2,4 GB",
+      "layers": 32,
+      "mode": "solo",
+      "hosts": [
+        "p-04"
+      ],
+      "tokPerSec": 11.4,
+      "ramGb": 2.9,
+      "alt": {
+        "sharedHosts": [
+          "p-02",
+          "p-04"
+        ],
+        "soloHost": "p-04",
+        "tokShared": 15.5,
+        "tokSolo": 11.4
+      }
+    },
+    {
+      "id": "gemma2-2b",
+      "name": "Gemma 2 2B",
+      "meta": "Q4_K_M · 1,7 GB",
+      "layers": 26,
+      "mode": "solo",
+      "hosts": [
+        "p-08"
+      ],
+      "tokPerSec": 19.3,
+      "ramGb": 2.1,
+      "alt": {
+        "sharedHosts": [
+          "p-07",
+          "p-08"
+        ],
+        "soloHost": "p-08",
+        "tokShared": 24,
+        "tokSolo": 19.3
+      }
+    }
+  ],
+  "containers": [
+    {
+      "id": "ollama",
+      "name": "ollama",
+      "image": "ollama/ollama:latest",
+      "hosts": [
+        "p-01",
+        "p-03",
+        "p-05"
+      ],
+      "running": true,
+      "cpu": 34,
+      "ramMb": 900,
+      "port": 11434,
+      "replicas": 3,
+      "autostart": true,
+      "update": false,
+      "appId": "ollama",
+      "busy": "",
+      "logs": [
+        "07:21:07 Modelle geladen: 4",
+        "07:24:44 POST /api/generate 200 · 15,1 s",
+        "07:26:05 POST /api/generate 200 · 5,0 s"
+      ]
+    },
+    {
+      "id": "gateway",
+      "name": "gateway",
+      "image": "nginx:alpine",
+      "hosts": [
+        "p-02"
+      ],
+      "running": true,
+      "cpu": 6,
+      "ramMb": 64,
+      "port": 8080,
+      "replicas": 1,
+      "autostart": true,
+      "update": false,
+      "appId": "",
+      "busy": "",
+      "logs": [
+        "07:22:19 Konfiguration neu geladen",
+        "07:25:18 38 Anfragen/s an 4 Ziele verteilt",
+        "07:26:10 GET /health 200 · 2 ms"
+      ]
+    },
+    {
+      "id": "cache",
+      "name": "cache",
+      "image": "redis:7-alpine",
+      "hosts": [
+        "p-05"
+      ],
+      "running": true,
+      "cpu": 3,
+      "ramMb": 96,
+      "port": 6379,
+      "replicas": 1,
+      "autostart": true,
+      "update": false,
+      "appId": "",
+      "busy": "",
+      "logs": [
+        "07:16:19 Bereit für Verbindungen",
+        "07:24:19 1 204 Schlüssel im Speicher",
+        "07:25:49 Hintergrund-Sicherung fertig"
+      ]
+    },
+    {
+      "id": "speicher-pool",
+      "name": "speicher-pool",
+      "image": "minio/minio:latest",
+      "hosts": [
+        "p-06",
+        "p-07"
+      ],
+      "running": true,
+      "cpu": 11,
+      "ramMb": 380,
+      "port": 9000,
+      "replicas": 2,
+      "autostart": true,
+      "update": false,
+      "appId": "minio",
+      "busy": "",
+      "logs": [
+        "07:19:19 2 Laufwerke online",
+        "07:24:51 Block-Replikat nach p-07 · 64 MB",
+        "07:25:57 Prüfsummen in Ordnung"
+      ]
+    },
+    {
+      "id": "ci-runner",
+      "name": "ci-runner",
+      "image": "gitea/act_runner:latest",
+      "hosts": [
+        "p-08"
+      ],
+      "running": false,
+      "cpu": 0,
+      "ramMb": 420,
+      "port": null,
+      "replicas": 1,
+      "autostart": false,
+      "update": true,
+      "appId": "",
+      "busy": "",
+      "logs": [
+        "05:56:19 Auftrag #212 fertig",
+        "06:41:09 Image-Update: Registry nicht erreichbar",
+        "06:41:19 gestoppt"
+      ]
+    }
+  ],
+  "programs": [
+    {
+      "id": "backup",
+      "name": "Nachtsicherung",
+      "cmd": "rsync -a /sdcard pool:/backup",
+      "hosts": [
+        "p-06"
+      ],
+      "progress": 64
+    },
+    {
+      "id": "transcode",
+      "name": "Video-Transkodierung",
+      "cmd": "ffmpeg -i urlaub.mov -c:v hevc",
+      "hosts": [
+        "p-03",
+        "p-05"
+      ],
+      "progress": 38
+    },
+    {
+      "id": "build",
+      "name": "Kompilieren",
+      "cmd": "make -j16",
+      "hosts": [
+        "p-01",
+        "p-02"
+      ],
+      "progress": 81
+    },
+    {
+      "id": "crawler",
+      "name": "Web-Crawler",
+      "cmd": "python crawl.py --tiefe 3",
+      "hosts": [
+        "p-07"
+      ],
+      "progress": 22
+    },
+    {
+      "id": "sensors",
+      "name": "Sensor-Logger",
+      "cmd": "termux-sensor -d 1000",
+      "hosts": [
+        "alle"
+      ],
+      "progress": null
+    }
+  ],
+  "volumes": [
+    {
+      "name": "modelle/",
+      "gb": 186,
+      "copies": 3
+    },
+    {
+      "name": "docker-volumes/",
+      "gb": 142,
+      "copies": 2
+    },
+    {
+      "name": "medien/",
+      "gb": 121,
+      "copies": 2
+    },
+    {
+      "name": "sicherungen/",
+      "gb": 63,
+      "copies": 3
+    }
+  ],
+  "mesh": {
+    "msgRate": 218,
+    "mbit": 86,
+    "flights": [
+      [
+        "p-01",
+        "p-05"
+      ],
+      [
+        "p-06",
+        "p-07"
+      ]
+    ],
+    "latency": {},
+    "recent": [
+      {
+        "from": "p-01",
+        "to": "p-05",
+        "what": "Tensor-Schicht 12–18 · 2,1 MB",
+        "time": "07:26:18"
+      },
+      {
+        "from": "p-06",
+        "to": "p-07",
+        "what": "Block-Replikat · 64 MB",
+        "time": "07:26:17"
+      },
+      {
+        "from": "p-02",
+        "to": "alle",
+        "what": "Heartbeat",
+        "time": "07:26:15"
+      },
+      {
+        "from": "p-03",
+        "to": "p-01",
+        "what": "Token-Strom · 38 Tok",
+        "time": "07:26:14"
+      },
+      {
+        "from": "p-08",
+        "to": "p-02",
+        "what": "Lastbericht",
+        "time": "07:26:12"
+      },
+      {
+        "from": "p-05",
+        "to": "p-03",
+        "what": "Container-Layer · 12 MB",
+        "time": "07:26:10"
+      }
+    ]
+  },
+  "herdr": {
+    "connected": true,
+    "latencyMs": 12,
+    "feed": [
+      {
+        "dir": "out",
+        "text": "Neues Gerät erkannt: OnePlus 12",
+        "time": "07:26:13"
+      },
+      {
+        "dir": "out",
+        "text": "p-03 bei 84 % CPU – Anfragen umverteilt",
+        "time": "07:25:58"
+      },
+      {
+        "dir": "out",
+        "text": "4 Modelle aktiv, 2 davon geteilt",
+        "time": "07:25:32"
+      },
+      {
+        "dir": "in",
+        "text": "Statusabfrage: LLMs",
+        "time": "07:25:31"
+      },
+      {
+        "dir": "out",
+        "text": "Heartbeat: 8 von 8 Geräten erreichbar",
+        "time": "07:25:04"
+      }
+    ]
+  },
+  "llm": {
+    "library": [
+      {
+        "id": "llama31-8b",
+        "name": "Llama 3.1 8B",
+        "meta": "4,9 GB · 32 Schichten",
+        "state": "loaded",
+        "progress": 100
+      },
+      {
+        "id": "mistral-7b",
+        "name": "Mistral 7B",
+        "meta": "4,4 GB · 32 Schichten",
+        "state": "loaded",
+        "progress": 100
+      },
+      {
+        "id": "phi35-mini",
+        "name": "Phi-3.5 mini",
+        "meta": "2,4 GB · 32 Schichten",
+        "state": "loaded",
+        "progress": 100
+      },
+      {
+        "id": "gemma2-2b",
+        "name": "Gemma 2 2B",
+        "meta": "1,7 GB · 26 Schichten",
+        "state": "loaded",
+        "progress": 100
+      },
+      {
+        "id": "qwen25-7b",
+        "name": "Qwen2.5 7B",
+        "meta": "4,7 GB · 28 Schichten",
+        "state": "available",
+        "progress": 0
+      },
+      {
+        "id": "whisper-small",
+        "name": "Whisper small",
+        "meta": "0,5 GB · Sprache zu Text",
+        "state": "available",
+        "progress": 0
+      }
+    ],
+    "requests": [
+      {
+        "time": "07:26:05",
+        "model": "Llama 3.1 8B",
+        "route": [
+          "p-01",
+          "p-02",
+          "p-03",
+          "p-05"
+        ],
+        "tokens": 212,
+        "ms": 15100,
+        "tokPerSec": 14,
+        "status": "done"
+      },
+      {
+        "time": "07:25:38",
+        "model": "Gemma 2 2B",
+        "route": [
+          "p-08"
+        ],
+        "tokens": 96,
+        "ms": 5000,
+        "tokPerSec": 19.2,
+        "status": "done"
+      },
+      {
+        "time": "07:25:02",
+        "model": "Mistral 7B",
+        "route": [
+          "p-05",
+          "p-07",
+          "p-08"
+        ],
+        "tokens": 340,
+        "ms": 26800,
+        "tokPerSec": 12.7,
+        "status": "done"
+      },
+      {
+        "time": "07:24:18",
+        "model": "Phi-3.5 mini",
+        "route": [
+          "p-04"
+        ],
+        "tokens": 58,
+        "ms": 5200,
+        "tokPerSec": 11.2,
+        "status": "stopped"
+      },
+      {
+        "time": "07:23:35",
+        "model": "Llama 3.1 8B",
+        "route": [
+          "p-01",
+          "p-02",
+          "p-03",
+          "p-05"
+        ],
+        "tokens": 128,
+        "ms": 9200,
+        "tokPerSec": 13.9,
+        "status": "done"
+      },
+      {
+        "time": "07:22:21",
+        "model": "Mistral 7B",
+        "route": [
+          "p-05",
+          "p-07",
+          "p-08"
+        ],
+        "tokens": 187,
+        "ms": 14500,
+        "tokPerSec": 12.9,
+        "status": "done"
+      },
+      {
+        "time": "07:21:18",
+        "model": "Gemma 2 2B",
+        "route": [
+          "p-08"
+        ],
+        "tokens": 64,
+        "ms": 3400,
+        "tokPerSec": 18.8,
+        "status": "done"
+      }
+    ],
+    "chat": null
+  },
+  "rules": [
+    {
+      "id": "autoJoin",
+      "title": "Neue Geräte sofort aufnehmen",
+      "when": "ein Gerät neu erkannt wird",
+      "then": "ohne Rückfrage in den Verbund",
+      "on": false,
+      "fired": 0,
+      "lastTime": ""
+    },
+    {
+      "id": "thermal",
+      "title": "Hitzeschutz",
+      "when": "ein Gerät über 45 °C warm wird",
+      "then": "drosseln und Anfragen umleiten",
+      "on": true,
+      "fired": 2,
+      "lastTime": "07:25:58"
+    },
+    {
+      "id": "battery",
+      "title": "Akkuschutz",
+      "when": "der Akku unter 20 % fällt",
+      "then": "Gerät schonen, bis es wieder lädt",
+      "on": true,
+      "fired": 0,
+      "lastTime": ""
+    },
+    {
+      "id": "failover",
+      "title": "Selbstheilung",
+      "when": "ein Gerät nicht mehr antwortet",
+      "then": "Dienste und Modell-Schichten umziehen",
+      "on": true,
+      "fired": 1,
+      "lastTime": "06:54:35"
+    },
+    {
+      "id": "idleUnload",
+      "title": "Leerlauf-Entladen",
+      "when": "ein Modell länger ohne Anfrage bleibt",
+      "then": "aus dem Arbeitsspeicher entladen",
+      "on": false,
+      "fired": 0,
+      "lastTime": ""
+    },
+    {
+      "id": "herdrReport",
+      "title": "herdr-Meldungen",
+      "when": "sich im Cluster etwas ändert",
+      "then": "Meldung an herdr senden",
+      "on": true,
+      "fired": 14,
+      "lastTime": "07:26:13"
+    }
+  ],
+  "schedule": [
+    {
+      "id": "backup",
+      "time": "02:00",
+      "title": "Nachtsicherung",
+      "target": "p-06 → sicherungen/",
+      "on": true
+    },
+    {
+      "id": "modelSync",
+      "time": "04:30",
+      "title": "Modelle abgleichen",
+      "target": "alle Geräte im Verbund",
+      "on": true
+    },
+    {
+      "id": "imagePull",
+      "time": "06:00",
+      "title": "Docker-Images aktualisieren",
+      "target": "5 Container",
+      "on": true
+    },
+    {
+      "id": "batteryCare",
+      "time": "12:00",
+      "title": "Akku-Pflege",
+      "target": "Laden bei 80 % anhalten",
+      "on": false
+    },
+    {
+      "id": "powerSave",
+      "time": "22:30",
+      "title": "Stromsparen",
+      "target": "Leerlauf-Geräte schlafen legen",
+      "on": true
+    }
+  ],
+  "heal": null,
+  "catalog": [
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "kind": "docker",
+      "category": "KI",
+      "desc": "Sprachmodelle lokal ausführen und per API ansprechen",
+      "source": "ollama/ollama:latest",
+      "ramMb": 900,
+      "port": 11434,
+      "state": "installed",
+      "progress": 100
+    },
+    {
+      "id": "minio",
+      "name": "MinIO",
+      "kind": "docker",
+      "category": "Speicher",
+      "desc": "Objektspeicher über mehrere Geräte, spricht S3",
+      "source": "minio/minio:latest",
+      "ramMb": 380,
+      "port": 9000,
+      "state": "installed",
+      "progress": 100
+    },
+    {
+      "id": "nextcloud",
+      "name": "Nextcloud",
+      "kind": "docker",
+      "category": "Dateien",
+      "desc": "Eigene Cloud für Dateien, Kalender und Kontakte",
+      "source": "nextcloud:latest",
+      "ramMb": 512,
+      "port": 8081,
+      "state": "available",
+      "progress": 0
+    },
+    {
+      "id": "jellyfin",
+      "name": "Jellyfin",
+      "kind": "docker",
+      "category": "Medien",
+      "desc": "Filme und Musik aus dem Speicher-Pool streamen",
+      "source": "jellyfin/jellyfin:latest",
+      "ramMb": 700,
+      "port": 8096,
+      "state": "available",
+      "progress": 0
+    },
+    {
+      "id": "homeassistant",
+      "name": "Home Assistant",
+      "kind": "docker",
+      "category": "Smart Home",
+      "desc": "Geräte im Haus steuern und automatisieren",
+      "source": "homeassistant/home-assistant:stable",
+      "ramMb": 600,
+      "port": 8123,
+      "state": "available",
+      "progress": 0
+    },
+    {
+      "id": "pihole",
+      "name": "Pi-hole",
+      "kind": "docker",
+      "category": "Netzwerk",
+      "desc": "Werbung und Tracker im ganzen Netz filtern",
+      "source": "pihole/pihole:latest",
+      "ramMb": 128,
+      "port": 8082,
+      "state": "available",
+      "progress": 0
+    },
+    {
+      "id": "vaultwarden",
+      "name": "Vaultwarden",
+      "kind": "docker",
+      "category": "Sicherheit",
+      "desc": "Passwort-Tresor für die Bitwarden-Apps",
+      "source": "vaultwarden/server:latest",
+      "ramMb": 96,
+      "port": 8083,
+      "state": "available",
+      "progress": 0
+    },
+    {
+      "id": "openwebui",
+      "name": "Open WebUI",
+      "kind": "docker",
+      "category": "KI",
+      "desc": "Chat-Oberfläche für die Modelle im Cluster",
+      "source": "ghcr.io/open-webui/open-webui:main",
+      "ramMb": 450,
+      "port": 3000,
+      "state": "available",
+      "progress": 0
+    },
+    {
+      "id": "uptimekuma",
+      "name": "Uptime Kuma",
+      "kind": "docker",
+      "category": "Überwachung",
+      "desc": "Prüft, ob Dienste erreichbar sind, und meldet Ausfälle",
+      "source": "louislam/uptime-kuma:latest",
+      "ramMb": 160,
+      "port": 3001,
+      "state": "available",
+      "progress": 0
+    },
+    {
+      "id": "ffmpeg",
+      "name": "ffmpeg",
+      "kind": "program",
+      "category": "Medien",
+      "desc": "Video und Audio umwandeln, auf jedem Gerät",
+      "source": "pkg install ffmpeg",
+      "ramMb": 0,
+      "port": null,
+      "state": "installed",
+      "progress": 100
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "kind": "program",
+      "category": "Entwicklung",
+      "desc": "Skripte und Werkzeuge auf jedem Gerät ausführen",
+      "source": "pkg install python",
+      "ramMb": 0,
+      "port": null,
+      "state": "installed",
+      "progress": 100
+    },
+    {
+      "id": "rclone",
+      "name": "rclone",
+      "kind": "program",
+      "category": "Speicher",
+      "desc": "Dateien mit Cloud-Speichern abgleichen",
+      "source": "pkg install rclone",
+      "ramMb": 0,
+      "port": null,
+      "state": "available",
+      "progress": 0
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t-5",
+      "time": "07:12",
+      "title": "ollama auf 3 Replikate skaliert",
+      "target": "p-01 · p-03 · p-05",
+      "status": "ok",
+      "progress": 100,
+      "step": "",
+      "ref": "ollama"
+    },
+    {
+      "id": "t-4",
+      "time": "06:41",
+      "title": "ci-runner: Update fehlgeschlagen",
+      "target": "Registry nicht erreichbar",
+      "status": "error",
+      "progress": 40,
+      "step": "",
+      "ref": "ci-runner"
+    },
+    {
+      "id": "t-3",
+      "time": "05:59",
+      "title": "Docker-Images aktualisiert",
+      "target": "4 Dienste",
+      "status": "ok",
+      "progress": 100,
+      "step": "",
+      "ref": ""
+    },
+    {
+      "id": "t-2",
+      "time": "04:54",
+      "title": "ffmpeg installiert",
+      "target": "alle Geräte",
+      "status": "ok",
+      "progress": 100,
+      "step": "",
+      "ref": "ffmpeg"
+    },
+    {
+      "id": "t-1",
+      "time": "03:56",
+      "title": "Nachtsicherung",
+      "target": "p-06 → sicherungen/",
+      "status": "ok",
+      "progress": 100,
+      "step": "",
+      "ref": ""
+    }
+  ],
+  "alerts": []
+}

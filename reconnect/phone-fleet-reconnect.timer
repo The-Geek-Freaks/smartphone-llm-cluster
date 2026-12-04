@@ -1,0 +1,9 @@
+[Unit]
+Description=Periodically rediscover enrolled wireless ADB phones
+[Timer]
+OnBootSec=20s
+OnUnitInactiveSec=30s
+AccuracySec=1s
+Unit=phone-fleet-reconnect.service
+[Install]
+WantedBy=timers.target

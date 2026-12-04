@@ -1,0 +1,48 @@
+name: Phone report
+description: Tell us how a phone we do not have behaves in a cluster
+title: "Phone report: "
+labels: ["phone report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Measurements from other phones are the most useful thing you can send.
+        Please leave out serial numbers, addresses and network names.
+  - type: input
+    id: phone
+    attributes:
+      label: Phone
+      description: Maker, model and model number
+      placeholder: "Samsung Galaxy S10 (SM-G973F)"
+    validations:
+      required: true
+  - type: input
+    id: chip
+    attributes:
+      label: Chip, Android version, memory
+      placeholder: "Exynos 9820, Android 12, 8 GB"
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: What did it run as?
+      options:
+        - worker in a split
+        - lead phone of a split
+        - whole-model copy
+        - it did not run
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What came out
+      description: Model, tokens per second, with the app in the background and in front if you tried both. Output of `benchmark/tools/phone_probe.sh` is welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: quirks
+    attributes:
+      label: What this phone needed
+      description: Vendor locks, settings that would not take, things that had to be done by hand

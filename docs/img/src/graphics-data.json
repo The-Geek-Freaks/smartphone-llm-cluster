@@ -1,0 +1,52 @@
+{
+  "hero": {
+    "kicker": "9 ANDROID PHONES · NO ROOT · WI-FI ONLY",
+    "title": "Smartphone LLM cluster",
+    "subtitle": "Old phones as one inference rack: split a model, or balance whole copies.",
+    "tiles": [
+      ["439–465", "tok/s from five copies", "139 tok/s one request at a time"],
+      ["×4.2", "same phone, app in front", "35 → 145 tok/s, no root needed"],
+      ["3.1 tok/s", "Mistral 7B over three phones", "1.0 tok/s before the fixes below"]
+    ],
+    "footer": "llama.cpp RPC · DistAI · live dashboard with balancer, watchers and a layer planner · measured on real phones"
+  },
+  "foreground": {
+    "title": "Where the app is when the model loads decides the speed",
+    "caption": "SmolLM2 135M, decode tokens per second, mean of three probes per state. Same thread settings in both states.",
+    "legend": ["screen off, app in the background", "app in front when the model was loaded"],
+    "xmax": 160,
+    "ticks": [0, 40, 80, 120, 160],
+    "rows": [
+      {"phone": "REDMAGIC 6", "chip": "Snapdragon 888", "off": 34.7, "front": 145.4},
+      {"phone": "OnePlus 8 Pro", "chip": "Snapdragon 865", "off": 51.3, "front": 136.7},
+      {"phone": "Galaxy Z Flip4", "chip": "Snapdragon 8+ Gen 1", "off": 44.7, "front": 114.3},
+      {"phone": "POCO M3 Pro 5G", "chip": "Dimensity 700", "off": 68.9, "front": 67.4},
+      {"phone": "Blackview BL8800 Pro", "chip": "Dimensity 700", "off": 70.0, "front": 71.7}
+    ]
+  },
+  "split": {
+    "title": "Mistral 7B: what each step bought, and what one phone does alone",
+    "caption": "Decode tokens per second, Q4_K_M, context 2048. The phone sets differ between rows; they are named under each step.",
+    "legend": ["one model split over phones", "one phone holds the whole model"],
+    "xmax": 6.5,
+    "ticks": [0, 1, 2, 3, 4, 5, 6],
+    "rows": [
+      {"kind": "split", "label": "Split, screens dark", "note": "Pixel 9 Pro + BL8800 Pro + REDMAGIC 6", "value": 1.01},
+      {"kind": "split", "label": "+ Wi-Fi kept awake", "note": "same phones, 20 echoes per second", "value": 1.42},
+      {"kind": "split", "label": "+ app in front on load", "note": "four phones, the planner's layer split", "value": 2.62},
+      {"kind": "split", "label": "+ layers by measured speed", "note": "OnePlus + BL8800 Pro + Flip4", "value": 3.13},
+      {"kind": "single", "label": "One phone, inside the app", "note": "Pixel 9 Pro, cool start", "value": 3.5},
+      {"kind": "single", "label": "One phone, server from the shell", "note": "Pixel 9 Pro, outside the app's CPU group", "value": 5.6}
+    ]
+  },
+  "copies": {
+    "title": "Copies add up: one small model on five phones",
+    "caption": "SmolLM2 135M, total tokens per second through the dashboard's balancer. One request per copy.",
+    "xmax": 520,
+    "ticks": [0, 100, 200, 300, 400, 500],
+    "rows": [
+      {"label": "Five requests, one after another", "note": "one copy works, four wait", "value": 139, "text": "139"},
+      {"label": "Five requests at once", "note": "one per copy, least-load strategy", "value": 452, "text": "439 to 465"}
+    ]
+  }
+}

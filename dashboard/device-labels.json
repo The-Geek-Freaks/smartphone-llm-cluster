@@ -1,0 +1,11 @@
+{
+  "Pixel9Pro": {"label": "Pixel 9 Pro", "brand": "Google"},
+  "OnePlus8Pro": {"label": "OnePlus 8 Pro", "brand": "OnePlus"},
+  "Flip4": {"label": "Z Flip4", "brand": "Samsung"},
+  "LGV30": {"label": "LG V30", "brand": "LG"},
+  "Blackview": {"label": "BL8800 Pro", "brand": "Blackview"},
+  "Phone06": {"label": "Galaxy M13", "brand": "Samsung"},
+  "Phone07": {"label": "REDMAGIC 6", "brand": "Nubia"},
+  "Phone08": {"label": "POCO M3 Pro", "brand": "Xiaomi"},
+  "Phone09": {"label": "Blade V1000", "brand": "ZTE"}
+}

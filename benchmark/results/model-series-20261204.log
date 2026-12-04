@@ -1,0 +1,34 @@
+#### Mistral 7B Q4_K_M (Mistral-7B-Instruct-v0.3-Q4_K_M.gguf) 15:20:51
+15:20:53 starting llama-server-master with Mistral-7B-Instruct-v0.3-Q4_K_M.gguf, -t 4 mask f0, free before: MemAvailable: 11808512 kB
+15:21:00 ready, free now: MemAvailable: 7353760 kB
+15:26:38 battery 362 (start line 362)
+== Mistral 7B Q4_K_M short probe 15:26:38 screen=Dozing pid=3847 cpuset=/ allowed=0-7 args:  thermal_status=0 battery_decidegC=362 freq_cap_khz cpu0/4/7: 1950000 2600000 3105000  3930   2  5.1; freq_now_khz: 820000 820000 820000 820000 2600000 2600000 2600000 3105000  decode tok/s 6.17 (24 tokens) | prompt tok/s 10.3 (9 tokens) 
+15:31:10 evaluation exit=0
+{'label': 'Mistral 7B Q4_K_M', 'passed': 9, 'tasks': 12, 'errors': 0, 'decode_tps_median': 4.25, 'prompt_tps_median': 10.8, 'seconds_total': 266.9, 'output_tokens_total': 534}
+heat during the run: first 15:26:38 batt=362 th=0 cap=1950000/2600000/3105000 now=1549000/700000 | last 15:31:01 batt=399 th=1 cap=1849000/787000/1396000 now=787000/1164000
+#### Qwythos 9B Q4_K (Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated-Q4_K.gguf) 15:31:10
+15:31:13 starting llama-server-master with Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated-Q4_K.gguf, -t 4 mask f0, free before: MemAvailable: 11766172 kB
+15:31:39 ready, free now: MemAvailable: 6752480 kB
+15:38:14 battery 359 (start line 362)
+== Qwythos 9B Q4_K short probe 15:38:14 screen=Dozing pid=5445 cpuset=/ allowed=0-7 args: -np 1 -t 4 -tb 4 --cpu-strict 1 -C f0  thermal_status=0 battery_decidegC=359 freq_cap_khz cpu0/4/7: 1950000 2600000 3105000  5445   7  6.2; 5507   4  1.3; 5558   1  0.0; 5557   5  0.0; 5511   6  0.7; freq_now_khz: 1098000 1197000 1197000 1197000 2600000 2600000 2600000 3105000  decode tok/s 4.99 (24 tokens) | prompt tok/s 8.6 (8 tokens) 
+16:09:31 evaluation exit=0
+{'label': 'Qwythos 9B Q4_K', 'passed': 10, 'tasks': 12, 'errors': 0, 'decode_tps_median': 1.75, 'prompt_tps_median': 6.6, 'seconds_total': 1870.7, 'output_tokens_total': 3219}
+heat during the run: first 15:38:14 batt=359 th=0 cap=1950000/2600000/3105000 now=787000/700000 | last 16:09:18 batt=404 th=1 cap=1696000/910000/1164000 now=910000/1164000
+/home/cluster/.local/share/phone-cluster/benchmark/run_shell_eval.sh: 51: Syntax error: Unterminated quoted string
+#### Inkling-2-Mini Mix-12G (Inkling-2-Mini-abliterated-Mix-12G.gguf) 16:09:32
+16:09:34 starting llama-server-master with Inkling-2-Mini-abliterated-Mix-12G.gguf, -t 4 mask f0, free before: MemAvailable: 11982140 kB
+16:10:09 ready, free now: MemAvailable: 6777448 kB
+16:16:23 battery 362 (start line 362)
+== Inkling-2-Mini Mix-12G short probe 16:16:23 screen=Dozing pid=17876 cpuset=/ allowed=7 args: -np 1 -t 4 -tb 4 --cpu-strict 1 -C f0  thermal_status=0 battery_decidegC=362 freq_cap_khz cpu0/4/7: 1950000 2600000 3105000 17876   7  6.9;17997   6  1.2;17996   5  1.2;17995   4  1.2;18015   7  0.0; freq_now_khz: 955000 1098000 1098000 1098000 2245000 2245000 2245000 3105000  decode tok/s 2.22 (24 tokens) | prompt tok/s 1.5 (7 tokens) 
+16:41:49 evaluation exit=0
+{'label': 'Inkling-2-Mini Mix-12G', 'passed': 10, 'tasks': 12, 'errors': 0, 'decode_tps_median': 2.18, 'prompt_tps_median': 2.6, 'seconds_total': 1509.6, 'output_tokens_total': 2440}
+heat during the run: first 16:16:23 batt=362 th=0 cap=1950000/2600000/3105000 now=357000/700000 | last 16:41:37 batt=406 th=1 cap=1696000/1549000/1396000 now=1221000/1164000
+#### Mistral 7B Q4_K_M, three threads (Mistral-7B-Instruct-v0.3-Q4_K_M.gguf) 16:41:49
+16:41:51 starting llama-server-master with Mistral-7B-Instruct-v0.3-Q4_K_M.gguf, -t 3 mask 70, free before: MemAvailable: 12220184 kB
+16:42:12 ready, free now: MemAvailable: 7784824 kB
+16:48:36 battery 362 (start line 362)
+== Mistral 7B Q4_K_M, three threads short probe 16:48:37 screen=Dozing pid=27576 cpuset=/ allowed=0-7 args: -np 1 -t 3 -tb 3 --cpu-strict 1 -C 70  thermal_status=0 battery_decidegC=362 freq_cap_khz cpu0/4/7: 1950000 2600000 3105000 27576   6  5.2;27695   1  0.0;27694   0  0.0;27675   5  0.7;27674   4  0.7; freq_now_khz: 820000 1098000 1098000 1098000 2600000 2600000 2600000 700000  decode tok/s 5.53 (24 tokens) | prompt tok/s 8.2 (9 tokens) 
+16:54:14 evaluation exit=0
+{'label': 'Mistral 7B Q4_K_M, three threads', 'passed': 9, 'tasks': 12, 'errors': 0, 'decode_tps_median': 3.65, 'prompt_tps_median': 6.9, 'seconds_total': 331.8, 'output_tokens_total': 534}
+heat during the run: first 16:48:37 batt=362 th=0 cap=1950000/2600000/3105000 now=357000/700000 | last 16:54:00 batt=389 th=1 cap=1849000/2367000/2802000 now=1418000/700000
+#### series done 16:54:15

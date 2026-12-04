@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 466" width="880" height="466" role="img" aria-label="Bar chart of Mistral 7B decode speed: Split, screens dark (Pixel 9 Pro + BL8800 Pro + REDMAGIC 6) 1.01 tokens per second; + Wi-Fi kept awake (same phones, 20 echoes per second) 1.42 tokens per second; + app in front on load (four phones, the planner's layer split) 2.62 tokens per second; + layers by measured speed (OnePlus + BL8800 Pro + Flip4) 3.13 tokens per second; One phone, inside the app (Pixel 9 Pro, cool start) 3.50 tokens per second; One phone, server from the shell (Pixel 9 Pro, outside the app's CPU group) 5.60 tokens per second" font-family='system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
+<style>
+  .surface { fill: #ffffff; }
+  .card { fill: #f6f7f9; stroke: #e2e4e8; }
+  .ink { fill: #191919; }
+  .ink2 { fill: #666666; }
+  .grid { stroke: #e7e7e7; }
+  .axis { stroke: #c2c2c2; }
+  .wire { stroke: #8a8a8a; fill: none; }
+  .wirehead { fill: #8a8a8a; }
+  .blue { fill: #257de0; }
+  .orange { fill: #f47230; }
+  .phone { fill: #ffffff; stroke-width: 2; }
+  .pblue { stroke: #257de0; }
+  .porange { stroke: #f47230; }
+  @media (prefers-color-scheme: dark) {
+    .surface { fill: #191919; }
+    .card { fill: #222222; stroke: #333333; }
+    .ink { fill: #efefef; }
+    .ink2 { fill: #9c9c9c; }
+    .grid { stroke: #303030; }
+    .axis { stroke: #474747; }
+    .wire { stroke: #8a8a8a; }
+    .wirehead { fill: #8a8a8a; }
+    .blue { fill: #338ced; }
+    .orange { fill: #e76624; }
+    .phone { fill: #191919; }
+    .pblue { stroke: #338ced; }
+    .porange { stroke: #e76624; }
+  }
+</style>
+<rect class="surface" width="880" height="466" rx="12"/>
+<text x="28" y="40" class="ink" font-size="20" font-weight="600" text-anchor="start">Mistral 7B: what each step bought, and what one phone does alone</text>
+<text x="28" y="64" class="ink2" font-size="13" font-weight="400" text-anchor="start">Decode tokens per second, Q4_K_M, context 2048. The phone sets differ between rows; they are named under each step.</text>
+<rect class="blue" x="28" y="81" width="12" height="12" rx="2"/>
+<text x="46" y="92" class="ink2" font-size="13" font-weight="400" text-anchor="start">one model split over phones</text>
+<rect class="orange" x="264" y="81" width="12" height="12" rx="2"/>
+<text x="281.7" y="92" class="ink2" font-size="13" font-weight="400" text-anchor="start">one phone holds the whole model</text>
+<line class="axis" x1="300.0" y1="110" x2="300.0" y2="404" stroke-width="1"/>
+<text x="300.0" y="424" class="ink2" font-size="12" font-weight="400" text-anchor="middle">0</text>
+<line class="grid" x1="375.4" y1="110" x2="375.4" y2="404" stroke-width="1"/>
+<text x="375.38461538461536" y="424" class="ink2" font-size="12" font-weight="400" text-anchor="middle">1</text>
+<line class="grid" x1="450.8" y1="110" x2="450.8" y2="404" stroke-width="1"/>
+<text x="450.7692307692308" y="424" class="ink2" font-size="12" font-weight="400" text-anchor="middle">2</text>
+<line class="grid" x1="526.2" y1="110" x2="526.2" y2="404" stroke-width="1"/>
+<text x="526.1538461538462" y="424" class="ink2" font-size="12" font-weight="400" text-anchor="middle">3</text>
+<line class="grid" x1="601.5" y1="110" x2="601.5" y2="404" stroke-width="1"/>
+<text x="601.5384615384615" y="424" class="ink2" font-size="12" font-weight="400" text-anchor="middle">4</text>
+<line class="grid" x1="676.9" y1="110" x2="676.9" y2="404" stroke-width="1"/>
+<text x="676.9230769230769" y="424" class="ink2" font-size="12" font-weight="400" text-anchor="middle">5</text>
+<line class="grid" x1="752.3" y1="110" x2="752.3" y2="404" stroke-width="1"/>
+<text x="752.3076923076924" y="424" class="ink2" font-size="12" font-weight="400" text-anchor="middle">6</text>
+<text x="545.0" y="448" class="ink2" font-size="12" font-weight="400" text-anchor="middle">tokens per second</text>
+<text x="286" y="135" class="ink" font-size="14" font-weight="600" text-anchor="end">Split, screens dark</text>
+<text x="286" y="152" class="ink2" font-size="12" font-weight="400" text-anchor="end">Pixel 9 Pro + BL8800 Pro + REDMAGIC 6</text>
+<path class="blue" d="M300.0 128.0 h72.1 a4 4 0 0 1 4 4 v14.0 a4 4 0 0 1 -4 4 h-72.1 z"/>
+<text x="384.13846153846157" y="144" class="ink" font-size="14" font-weight="600" text-anchor="start">1.01</text>
+<text x="286" y="183" class="ink" font-size="14" font-weight="600" text-anchor="end">+ Wi-Fi kept awake</text>
+<text x="286" y="200" class="ink2" font-size="12" font-weight="400" text-anchor="end">same phones, 20 echoes per second</text>
+<path class="blue" d="M300.0 176.0 h103.0 a4 4 0 0 1 4 4 v14.0 a4 4 0 0 1 -4 4 h-103.0 z"/>
+<text x="415.04615384615386" y="192" class="ink" font-size="14" font-weight="600" text-anchor="start">1.42</text>
+<text x="286" y="231" class="ink" font-size="14" font-weight="600" text-anchor="end">+ app in front on load</text>
+<text x="286" y="248" class="ink2" font-size="12" font-weight="400" text-anchor="end">four phones, the planner's layer split</text>
+<path class="blue" d="M300.0 224.0 h193.5 a4 4 0 0 1 4 4 v14.0 a4 4 0 0 1 -4 4 h-193.5 z"/>
+<text x="505.5076923076923" y="240" class="ink" font-size="14" font-weight="600" text-anchor="start">2.62</text>
+<text x="286" y="279" class="ink" font-size="14" font-weight="600" text-anchor="end">+ layers by measured speed</text>
+<text x="286" y="296" class="ink2" font-size="12" font-weight="400" text-anchor="end">OnePlus + BL8800 Pro + Flip4</text>
+<path class="blue" d="M300.0 272.0 h232.0 a4 4 0 0 1 4 4 v14.0 a4 4 0 0 1 -4 4 h-232.0 z"/>
+<text x="543.9538461538461" y="288" class="ink" font-size="14" font-weight="600" text-anchor="start">3.13</text>
+<text x="286" y="327" class="ink" font-size="14" font-weight="600" text-anchor="end">One phone, inside the app</text>
+<text x="286" y="344" class="ink2" font-size="12" font-weight="400" text-anchor="end">Pixel 9 Pro, cool start</text>
+<path class="orange" d="M300.0 320.0 h259.8 a4 4 0 0 1 4 4 v14.0 a4 4 0 0 1 -4 4 h-259.8 z"/>
+<text x="571.8461538461538" y="336" class="ink" font-size="14" font-weight="600" text-anchor="start">3.5</text>
+<text x="286" y="375" class="ink" font-size="14" font-weight="600" text-anchor="end">One phone, server from the shell</text>
+<text x="286" y="392" class="ink2" font-size="12" font-weight="400" text-anchor="end">Pixel 9 Pro, outside the app's CPU group</text>
+<path class="orange" d="M300.0 368.0 h418.2 a4 4 0 0 1 4 4 v14.0 a4 4 0 0 1 -4 4 h-418.2 z"/>
+<text x="730.1538461538462" y="384" class="ink" font-size="14" font-weight="600" text-anchor="start">5.6</text>
+</svg>

@@ -1,0 +1,60 @@
+# Third-party notices
+
+This repository is MIT-licensed ([LICENSE](LICENSE)). It builds on the work
+of others. Nothing of theirs is copied here except where this page says so.
+
+## DistAI
+
+<https://github.com/alex8819/DistAi>, MIT License, Copyright (c) 2026 DistAI
+contributors.
+
+`distai/distai-cluster.patch` is a patch against DistAI's source at commit
+`b1c1710`. As a patch it quotes lines of the original for context; those
+lines remain under DistAI's licence. `phone-agent/` is our own app and
+contains no DistAI code.
+
+## llama.cpp
+
+<https://github.com/ggml-org/llama.cpp>, MIT License, Copyright (c) The
+ggml authors.
+
+`distai/distai-cluster.patch` adds `native/patches/rpc-worker-observe.patch`,
+and `distai/armv7/` holds `rpc-32bit-bounds.patch` and
+`rpc-32bit-wire-length.patch`. All three are patches against llama.cpp's
+RPC server and quote lines of it for context; those lines remain under
+llama.cpp's licence.
+
+## Manrope
+
+`dashboard/static/manrope.woff2` is the Manrope typeface, Copyright 2018 The
+Manrope Project Authors (<https://github.com/googlefonts/manrope>), SIL Open
+Font License 1.1. The licence text is in `dashboard/static/OFL-Manrope.txt`.
+
+## Gradle wrapper
+
+`phone-agent/gradlew`, `phone-agent/gradlew.bat` and
+`phone-agent/gradle/wrapper/` are the Gradle wrapper, Apache License 2.0
+(<https://gradle.org>).
+
+## Typefaces loaded at view time
+
+The dashboard page links a Google Fonts stylesheet for Inter, JetBrains Mono
+and Space Grotesk (all SIL Open Font License). They are fetched by the
+browser when the page is opened and are not part of this repository.
+
+## Dashboard design
+
+`dashboard/design-v3-source/` is the page design as it was made for this
+project. It is covered by this repository's licence. `dashboard/build_page.py`
+builds the served page from it without changing the delivered file.
+
+## Models
+
+No model file is distributed. The models named in the documentation keep
+the licences of their authors; see [models/README.md](models/README.md).
+
+## Names
+
+Android, Pixel, Snapdragon, Galaxy, OnePlus and the other product names in
+this repository belong to their owners. This project is not affiliated with
+or endorsed by any of them.

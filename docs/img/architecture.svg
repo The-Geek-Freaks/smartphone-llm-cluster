@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 566" width="880" height="566" role="img" aria-label="Diagram: a controller host with dashboard, balancer, layer planner, watchers and registry drives the phones over wireless adb and HTTP. A model either runs split across phones over llama.cpp RPC, or as whole copies, one per phone, behind the balancer. An agent app on each phone sends a Bluetooth heartbeat." font-family='system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
+<style>
+  .surface { fill: #ffffff; }
+  .card { fill: #f6f7f9; stroke: #e2e4e8; }
+  .ink { fill: #191919; }
+  .ink2 { fill: #666666; }
+  .grid { stroke: #e7e7e7; }
+  .axis { stroke: #c2c2c2; }
+  .wire { stroke: #8a8a8a; fill: none; }
+  .wirehead { fill: #8a8a8a; }
+  .blue { fill: #257de0; }
+  .orange { fill: #f47230; }
+  .phone { fill: #ffffff; stroke-width: 2; }
+  .pblue { stroke: #257de0; }
+  .porange { stroke: #f47230; }
+  @media (prefers-color-scheme: dark) {
+    .surface { fill: #191919; }
+    .card { fill: #222222; stroke: #333333; }
+    .ink { fill: #efefef; }
+    .ink2 { fill: #9c9c9c; }
+    .grid { stroke: #303030; }
+    .axis { stroke: #474747; }
+    .wire { stroke: #8a8a8a; }
+    .wirehead { fill: #8a8a8a; }
+    .blue { fill: #338ced; }
+    .orange { fill: #e76624; }
+    .phone { fill: #191919; }
+    .pblue { stroke: #338ced; }
+    .porange { stroke: #e76624; }
+  }
+</style>
+<rect class="surface" width="880" height="566" rx="12"/>
+<text x="28" y="40" class="ink" font-size="20" font-weight="600" text-anchor="start">How the cluster is put together</text>
+<text x="28" y="64" class="ink2" font-size="13" font-weight="400" text-anchor="start">One controller on the home network drives every phone over wireless adb. Models run on the phones only.</text>
+<rect class="card" x="28" y="92" width="276" height="388" rx="12" stroke-width="1"/>
+<text x="48" y="124" class="ink" font-size="16" font-weight="600" text-anchor="start">Controller host</text>
+<text x="48" y="144" class="ink2" font-size="12" font-weight="400" text-anchor="start">any Linux box, Python 3.11, adb</text>
+<line class="grid" x1="48" y1="170" x2="284" y2="170" stroke-width="1"/>
+<text x="48" y="192" class="ink" font-size="14" font-weight="600" text-anchor="start">Dashboard</text>
+<text x="48" y="209" class="ink2" font-size="12" font-weight="400" text-anchor="start">web page and API, port 47832</text>
+<line class="grid" x1="48" y1="220" x2="284" y2="220" stroke-width="1"/>
+<text x="48" y="242" class="ink" font-size="14" font-weight="600" text-anchor="start">Balancer</text>
+<text x="48" y="259" class="ink2" font-size="12" font-weight="400" text-anchor="start">one request per copy, three strategies</text>
+<line class="grid" x1="48" y1="270" x2="284" y2="270" stroke-width="1"/>
+<text x="48" y="292" class="ink" font-size="14" font-weight="600" text-anchor="start">Layer planner</text>
+<text x="48" y="309" class="ink2" font-size="12" font-weight="400" text-anchor="start">by free memory and measured speed</text>
+<line class="grid" x1="48" y1="320" x2="284" y2="320" stroke-width="1"/>
+<text x="48" y="342" class="ink" font-size="14" font-weight="600" text-anchor="start">Watchers</text>
+<text x="48" y="359" class="ink2" font-size="12" font-weight="400" text-anchor="start">app, foreground, heat, battery</text>
+<line class="grid" x1="48" y1="370" x2="284" y2="370" stroke-width="1"/>
+<text x="48" y="392" class="ink" font-size="14" font-weight="600" text-anchor="start">Question switch</text>
+<text x="48" y="409" class="ink2" font-size="12" font-weight="400" text-anchor="start">short plain questions to the small model</text>
+<line class="grid" x1="48" y1="420" x2="284" y2="420" stroke-width="1"/>
+<text x="48" y="442" class="ink" font-size="14" font-weight="600" text-anchor="start">Fleet registry</text>
+<text x="48" y="459" class="ink2" font-size="12" font-weight="400" text-anchor="start">identity, leases, locks per phone</text>
+<rect class="card" x="424" y="92" width="428" height="190" rx="12" stroke-width="1"/>
+<text x="444" y="124" class="ink" font-size="16" font-weight="600" text-anchor="start">Split: one model across phones</text>
+<text x="444" y="144" class="ink2" font-size="12" font-weight="400" text-anchor="start">adds up memory · every token crosses every phone</text>
+<rect class="phone pblue" x="444" y="170" width="118" height="64" rx="10"/>
+<line class="axis" x1="491" y1="179" x2="515" y2="179" stroke-width="2" stroke-linecap="round"/>
+<text x="503.0" y="203" class="ink" font-size="13" font-weight="600" text-anchor="middle">coordinator</text>
+<text x="503.0" y="221" class="ink2" font-size="12" font-weight="400" text-anchor="middle">layers 1 to 14</text>
+<rect class="phone pblue" x="579" y="170" width="118" height="64" rx="10"/>
+<line class="axis" x1="626" y1="179" x2="650" y2="179" stroke-width="2" stroke-linecap="round"/>
+<text x="638.0" y="203" class="ink" font-size="13" font-weight="600" text-anchor="middle">worker</text>
+<text x="638.0" y="221" class="ink2" font-size="12" font-weight="400" text-anchor="middle">layers 15 to 25</text>
+<line class="wire" x1="562.0" y1="202.0" x2="572.0" y2="202.0" stroke-width="1.5"/>
+<polygon class="wirehead" points="579.0,202.0 572.0,198.0 572.0,206.0"/>
+<rect class="phone pblue" x="714" y="170" width="118" height="64" rx="10"/>
+<line class="axis" x1="761" y1="179" x2="785" y2="179" stroke-width="2" stroke-linecap="round"/>
+<text x="773.0" y="203" class="ink" font-size="13" font-weight="600" text-anchor="middle">worker</text>
+<text x="773.0" y="221" class="ink2" font-size="12" font-weight="400" text-anchor="middle">layers 26 to 32</text>
+<line class="wire" x1="697.0" y1="202.0" x2="707.0" y2="202.0" stroke-width="1.5"/>
+<polygon class="wirehead" points="714.0,202.0 707.0,198.0 707.0,206.0"/>
+<text x="444" y="260" class="ink2" font-size="12" font-weight="400" text-anchor="start">llama.cpp RPC between the phones</text>
+<rect class="card" x="424" y="290" width="428" height="190" rx="12" stroke-width="1"/>
+<text x="444" y="322" class="ink" font-size="16" font-weight="600" text-anchor="start">Copies: a whole model on each phone</text>
+<text x="444" y="342" class="ink2" font-size="12" font-weight="400" text-anchor="start">adds up throughput · the model must fit one phone</text>
+<rect class="phone porange" x="444" y="368" width="118" height="64" rx="10"/>
+<line class="axis" x1="491" y1="377" x2="515" y2="377" stroke-width="2" stroke-linecap="round"/>
+<text x="503.0" y="401" class="ink" font-size="13" font-weight="600" text-anchor="middle">llama-server</text>
+<text x="503.0" y="419" class="ink2" font-size="12" font-weight="400" text-anchor="middle">whole model</text>
+<rect class="phone porange" x="579" y="368" width="118" height="64" rx="10"/>
+<line class="axis" x1="626" y1="377" x2="650" y2="377" stroke-width="2" stroke-linecap="round"/>
+<text x="638.0" y="401" class="ink" font-size="13" font-weight="600" text-anchor="middle">llama-server</text>
+<text x="638.0" y="419" class="ink2" font-size="12" font-weight="400" text-anchor="middle">whole model</text>
+<rect class="phone porange" x="714" y="368" width="118" height="64" rx="10"/>
+<line class="axis" x1="761" y1="377" x2="785" y2="377" stroke-width="2" stroke-linecap="round"/>
+<text x="773.0" y="401" class="ink" font-size="13" font-weight="600" text-anchor="middle">llama-server</text>
+<text x="773.0" y="419" class="ink2" font-size="12" font-weight="400" text-anchor="middle">whole model</text>
+<text x="444" y="458" class="ink2" font-size="12" font-weight="400" text-anchor="start">each phone answers one request at a time</text>
+<line class="wire" x1="304.0" y1="187.0" x2="417.0" y2="187.0" stroke-width="1.5"/>
+<polygon class="wirehead" points="424.0,187.0 417.0,183.0 417.0,191.0"/>
+<text x="364.0" y="165" class="ink" font-size="12" font-weight="600" text-anchor="middle">adb over Wi-Fi</text>
+<text x="364.0" y="179" class="ink2" font-size="11" font-weight="400" text-anchor="middle">start, stop, watch</text>
+<line class="wire" x1="304.0" y1="385.0" x2="417.0" y2="385.0" stroke-width="1.5"/>
+<polygon class="wirehead" points="424.0,385.0 417.0,381.0 417.0,389.0"/>
+<text x="364.0" y="363" class="ink" font-size="12" font-weight="600" text-anchor="middle">HTTP</text>
+<text x="364.0" y="377" class="ink2" font-size="11" font-weight="400" text-anchor="middle">status, chat requests</text>
+<rect class="card" x="28" y="498" width="824" height="44" rx="12" stroke-width="1"/>
+<text x="48" y="525" class="ink" font-size="14" font-weight="600" text-anchor="start">Agent app on every phone</text>
+<text x="232" y="525" class="ink2" font-size="12" font-weight="400" text-anchor="start">Bluetooth heartbeat when wireless debugging is gone · optional Wi-Fi Direct link · sensors</text>
+</svg>

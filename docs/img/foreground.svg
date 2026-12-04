@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 488" width="880" height="488" role="img" aria-label="Bar chart, tokens per second with the app in the background and in front: REDMAGIC 6 35 and 145; OnePlus 8 Pro 51 and 137; Galaxy Z Flip4 45 and 114; POCO M3 Pro 5G 69 and 67; Blackview BL8800 Pro 70 and 72" font-family='system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
+<style>
+  .surface { fill: #ffffff; }
+  .card { fill: #f6f7f9; stroke: #e2e4e8; }
+  .ink { fill: #191919; }
+  .ink2 { fill: #666666; }
+  .grid { stroke: #e7e7e7; }
+  .axis { stroke: #c2c2c2; }
+  .wire { stroke: #8a8a8a; fill: none; }
+  .wirehead { fill: #8a8a8a; }
+  .blue { fill: #257de0; }
+  .orange { fill: #f47230; }
+  .phone { fill: #ffffff; stroke-width: 2; }
+  .pblue { stroke: #257de0; }
+  .porange { stroke: #f47230; }
+  @media (prefers-color-scheme: dark) {
+    .surface { fill: #191919; }
+    .card { fill: #222222; stroke: #333333; }
+    .ink { fill: #efefef; }
+    .ink2 { fill: #9c9c9c; }
+    .grid { stroke: #303030; }
+    .axis { stroke: #474747; }
+    .wire { stroke: #8a8a8a; }
+    .wirehead { fill: #8a8a8a; }
+    .blue { fill: #338ced; }
+    .orange { fill: #e76624; }
+    .phone { fill: #191919; }
+    .pblue { stroke: #338ced; }
+    .porange { stroke: #e76624; }
+  }
+</style>
+<rect class="surface" width="880" height="488" rx="12"/>
+<text x="28" y="40" class="ink" font-size="20" font-weight="600" text-anchor="start">Where the app is when the model loads decides the speed</text>
+<text x="28" y="64" class="ink2" font-size="13" font-weight="400" text-anchor="start">SmolLM2 135M, decode tokens per second, mean of three probes per state. Same thread settings in both states.</text>
+<rect class="orange" x="28" y="81" width="12" height="12" rx="2"/>
+<text x="46" y="92" class="ink2" font-size="13" font-weight="400" text-anchor="start">screen off, app in the background</text>
+<rect class="blue" x="306" y="81" width="12" height="12" rx="2"/>
+<text x="324.29999999999995" y="92" class="ink2" font-size="13" font-weight="400" text-anchor="start">app in front when the model was loaded</text>
+<line class="axis" x1="232.0" y1="110" x2="232.0" y2="426" stroke-width="1"/>
+<text x="232.0" y="446" class="ink2" font-size="12" font-weight="400" text-anchor="middle">0</text>
+<line class="grid" x1="364.5" y1="110" x2="364.5" y2="426" stroke-width="1"/>
+<text x="364.5" y="446" class="ink2" font-size="12" font-weight="400" text-anchor="middle">40</text>
+<line class="grid" x1="497.0" y1="110" x2="497.0" y2="426" stroke-width="1"/>
+<text x="497.0" y="446" class="ink2" font-size="12" font-weight="400" text-anchor="middle">80</text>
+<line class="grid" x1="629.5" y1="110" x2="629.5" y2="426" stroke-width="1"/>
+<text x="629.5" y="446" class="ink2" font-size="12" font-weight="400" text-anchor="middle">120</text>
+<line class="grid" x1="762.0" y1="110" x2="762.0" y2="426" stroke-width="1"/>
+<text x="762.0" y="446" class="ink2" font-size="12" font-weight="400" text-anchor="middle">160</text>
+<text x="497.0" y="470" class="ink2" font-size="12" font-weight="400" text-anchor="middle">tokens per second</text>
+<text x="218" y="140" class="ink" font-size="14" font-weight="600" text-anchor="end">REDMAGIC 6</text>
+<text x="218" y="157" class="ink2" font-size="12" font-weight="400" text-anchor="end">Snapdragon 888</text>
+<path class="orange" d="M232.0 125.0 h110.9 a4 4 0 0 1 4 4 v12.0 a4 4 0 0 1 -4 4 h-110.9 z"/>
+<text x="354.94375" y="140" class="ink" font-size="13" font-weight="600" text-anchor="start">35</text>
+<path class="blue" d="M232.0 147.0 h477.6 a4 4 0 0 1 4 4 v12.0 a4 4 0 0 1 -4 4 h-477.6 z"/>
+<text x="721.6375" y="162" class="ink" font-size="13" font-weight="600" text-anchor="start">145</text>
+<text x="752.2375000000001" y="162" class="ink2" font-size="13" font-weight="400" text-anchor="start">×4.2</text>
+<text x="218" y="202" class="ink" font-size="14" font-weight="600" text-anchor="end">OnePlus 8 Pro</text>
+<text x="218" y="219" class="ink2" font-size="12" font-weight="400" text-anchor="end">Snapdragon 865</text>
+<path class="orange" d="M232.0 187.0 h165.9 a4 4 0 0 1 4 4 v12.0 a4 4 0 0 1 -4 4 h-165.9 z"/>
+<text x="409.93125" y="202" class="ink" font-size="13" font-weight="600" text-anchor="start">51</text>
+<path class="blue" d="M232.0 209.0 h448.8 a4 4 0 0 1 4 4 v12.0 a4 4 0 0 1 -4 4 h-448.8 z"/>
+<text x="692.81875" y="224" class="ink" font-size="13" font-weight="600" text-anchor="start">137</text>
+<text x="723.41875" y="224" class="ink2" font-size="13" font-weight="400" text-anchor="start">×2.7</text>
+<text x="218" y="264" class="ink" font-size="14" font-weight="600" text-anchor="end">Galaxy Z Flip4</text>
+<text x="218" y="281" class="ink2" font-size="12" font-weight="400" text-anchor="end">Snapdragon 8+ Gen 1</text>
+<path class="orange" d="M232.0 249.0 h144.1 a4 4 0 0 1 4 4 v12.0 a4 4 0 0 1 -4 4 h-144.1 z"/>
+<text x="388.06875" y="264" class="ink" font-size="13" font-weight="600" text-anchor="start">45</text>
+<path class="blue" d="M232.0 271.0 h374.6 a4 4 0 0 1 4 4 v12.0 a4 4 0 0 1 -4 4 h-374.6 z"/>
+<text x="618.61875" y="286" class="ink" font-size="13" font-weight="600" text-anchor="start">114</text>
+<text x="649.21875" y="286" class="ink2" font-size="13" font-weight="400" text-anchor="start">×2.6</text>
+<text x="218" y="326" class="ink" font-size="14" font-weight="600" text-anchor="end">POCO M3 Pro 5G</text>
+<text x="218" y="343" class="ink2" font-size="12" font-weight="400" text-anchor="end">Dimensity 700</text>
+<path class="orange" d="M232.0 311.0 h224.2 a4 4 0 0 1 4 4 v12.0 a4 4 0 0 1 -4 4 h-224.2 z"/>
+<text x="468.23125" y="326" class="ink" font-size="13" font-weight="600" text-anchor="start">69</text>
+<path class="blue" d="M232.0 333.0 h219.3 a4 4 0 0 1 4 4 v12.0 a4 4 0 0 1 -4 4 h-219.3 z"/>
+<text x="463.2625" y="348" class="ink" font-size="13" font-weight="600" text-anchor="start">67</text>
+<text x="218" y="388" class="ink" font-size="14" font-weight="600" text-anchor="end">Blackview BL8800 Pro</text>
+<text x="218" y="405" class="ink2" font-size="12" font-weight="400" text-anchor="end">Dimensity 700</text>
+<path class="orange" d="M232.0 373.0 h227.9 a4 4 0 0 1 4 4 v12.0 a4 4 0 0 1 -4 4 h-227.9 z"/>
+<text x="471.875" y="388" class="ink" font-size="13" font-weight="600" text-anchor="start">70</text>
+<path class="blue" d="M232.0 395.0 h233.5 a4 4 0 0 1 4 4 v12.0 a4 4 0 0 1 -4 4 h-233.5 z"/>
+<text x="477.50625" y="410" class="ink" font-size="13" font-weight="600" text-anchor="start">72</text>
+</svg>

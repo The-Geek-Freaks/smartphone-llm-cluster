@@ -1,0 +1,1 @@
+{"root":".","modules":{"fleet":{"path":"fleet.py","allowed_imports":["adb","registry"]},"adb":{"path":"adb.py","allowed_imports":["registry"]},"registry":{"path":"registry.py","allowed_imports":[]}},"ignore":["test_fleet.py"]}

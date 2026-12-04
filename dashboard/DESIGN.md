@@ -1,0 +1,3 @@
+# Phone Cluster visual direction
+
+Extends the Herdr Observatory world with anthracite surfaces, pale blue-white ink, restrained blue state accents, and local Manrope. This is a dense operational surface, not a colourful status wall: the first screen prioritizes enrolled phones, active copy progress, truthful availability, and source age. Pending registry slots remain collapsed and are explicitly distinguished from enrolled phones. Status is expressed in text as well as color. Unknown and stale values are never presented as zero or as live. Native SVG plots show only returned history points and preserve missing values as gaps. Layout uses intrinsic grids and container-aware cards so it stays readable on narrow screens. All assets are local.

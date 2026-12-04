@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: DistAI (the phone app)
+    url: https://github.com/alex8819/DistAi
+    about: Questions about the app itself, without our patch, belong to its own project.
+  - name: llama.cpp
+    url: https://github.com/ggml-org/llama.cpp
+    about: Model formats, the server and the RPC backend.

@@ -1,0 +1,6 @@
+thinking as the model does  fakt       right   56.4 s  143 tokens (534 characters of thinking) stop | 'Wien'
+thinking as the model does  rechnen    right   91.4 s  212 tokens (645 characters of thinking) stop | '391'
+thinking as the model does  wochentage right  136.0 s  342 tokens (1098 characters of thinking) stop | 'Montag, Dienstag, Mittwoch'
+thinking switched off       fakt       right    4.6 s    3 tokens (0 characters of thinking) stop | 'Wien'
+thinking switched off       rechnen    right   12.0 s    4 tokens (0 characters of thinking) stop | '391'
+thinking switched off       wochentage right   11.4 s    8 tokens (0 characters of thinking) stop | 'Dienstag, Donnerstag, Montag'

@@ -1,0 +1,15 @@
+[Unit]
+Description=Private phone fleet dashboard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=PHONE_CLUSTER_ROOT=/home/cluster/.local/share/phone-cluster
+Environment=DASHBOARD_BIND=100.64.0.10,192.168.1.10
+ExecStart=/usr/bin/python3 -B /home/cluster/.local/share/phone-cluster/dashboard/backend/server.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

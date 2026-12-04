@@ -1,0 +1,39 @@
+OnePlus8Pro: screen=Awake app_in_front=1 worker_threads=-t 4  worker_cores=4 5 6 7 
+Flip4: screen=Awake app_in_front=1 worker_threads=-t 4  worker_cores=4 5 6 7 
+Blackview: screen=Asleep app_in_front=0 worker_threads=-t 2  worker_cores=6 7 
+Phone08: screen=Asleep app_in_front=0 worker_threads=-t 2  worker_cores=6 7 
+split: [('OnePlus8Pro', 0, 1), ('Blackview', 1, 12), ('Flip4', 12, 23), ('Phone08', 23, 32)]
+split, apps in front probe: decode tok/s 2.57 (48 tokens) | prompt tok/s 5.8
+split, apps in front probe: decode tok/s 2.64 (48 tokens) | prompt tok/s 6.5
+split, apps in front probe: decode tok/s 2.66 (48 tokens) | prompt tok/s 6.7
+200 {"state": "stopped"}
+OnePlus8Pro: screen=Awake app_in_front=1 worker_threads=-t 4  worker_cores=4 5 6 7 
+Flip4: screen=Awake app_in_front=1 worker_threads= worker_cores=0-7 
+Blackview: screen=Asleep app_in_front=0 worker_threads=-t 2  worker_cores=6 7 
+split: [('OnePlus8Pro', 0, 11), ('Blackview', 11, 22), ('Flip4', 22, 32)]
+split by speed, three phones probe: decode tok/s 3.15 (48 tokens) | prompt tok/s 7.8
+split by speed, three phones probe: decode tok/s 3.07 (48 tokens) | prompt tok/s 8.2
+split by speed, three phones probe: decode tok/s 3.18 (48 tokens) | prompt tok/s 8.3
+200 {"state": "stopped"}
+round trip OnePlus8Pro -> Flip4: 9.665 ms (average of 20, 1400-byte packets)
+round trip OnePlus8Pro -> Blackview: 18.210 ms (average of 20, 1400-byte packets)
+decode 3.19 tok/s = 308 ms per token
+per token on the coordinator WLAN: 128 packets and 63 kB sent, 110 packets and 40 kB received
+average round trip to the workers: 13.9 ms
+  if a token needs 2 request/answer exchanges per worker: 56 ms of network waiting = 18 % of the token time
+  if a token needs 4 request/answer exchanges per worker: 112 ms of network waiting = 36 % of the token time
+  if a token needs 6 request/answer exchanges per worker: 167 ms of network waiting = 54 % of the token time
+200 {"state": "stopped"}
+OnePlus8Pro: screen=Awake app_in_front=1 worker_threads=-t 4  worker_cores=4 5 6 7 
+Flip4: screen=Awake app_in_front=1 worker_threads= worker_cores=0-7 
+Blackview: screen=Asleep app_in_front=0 worker_threads=-t 2  worker_cores=6 7 
+Phone08: screen=Asleep app_in_front=0 worker_threads=-t 2  worker_cores=6 7 
+split: [('OnePlus8Pro', 0, 11), ('Blackview', 11, 17), ('Flip4', 17, 27), ('Phone08', 27, 32)]
+split by speed, four phones probe: decode tok/s 2.63 (48 tokens) | prompt tok/s 7.1
+split by speed, four phones probe: decode tok/s 2.93 (48 tokens) | prompt tok/s 7.4
+split by speed, four phones probe: decode tok/s 2.81 (48 tokens) | prompt tok/s 6.8
+200 {"state": "stopped"}
+OnePlus8Pro: screen=Awake app_in_front=1 worker_threads=-t 4  worker_cores=4 5 6 7 
+Flip4: screen=Awake app_in_front=1 worker_threads= worker_cores=0-7 
+Phone08: screen=Asleep app_in_front=0 worker_threads=-t 2  worker_cores=6 7 
+start refused: 409 {"error": "unavailable_or_invalid"}
