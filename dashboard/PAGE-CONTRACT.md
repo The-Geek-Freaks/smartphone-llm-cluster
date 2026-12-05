@@ -41,9 +41,12 @@ was not observed is left out; the adapter then shows a dash. Nothing is estimate
 | `rules[]` | heat protection (planner, fixed), battery protection (below 20 % and not charging: no model share), self-healing (reconnect timer), radio keepalive | real; all but heat protection switchable |
 | `schedule[]` | the four systemd user timers | real, switchable (start/stop for this boot of the host) |
 | `nodes[].solo` | phones the operator took out of the pool (`state/dashboard-ui-settings.json`) | real |
-| `tasks[]` | model load and unload, copies start and stop, fail test | real |
+| `tasks[]` | model load and unload, copies start and stop, fail test; requests to services (set up, restart, move, update, remove) from `state/workloads.json` | real |
 | `lb` | while copies run: the balancer's own figures for the last minute (`strategy`, `rps`, `latencyMs`, `queue`, `shares` per phone, `tokensPerSecond`, `copies[]`); otherwise requests per second and mean duration of dashboard chats | real |
-| `containers[]`, `catalog[]`, `heal`, `discovery.pending` | nothing behind them yet | empty |
+| `containers[]` | services on the phones (`state/workloads.json`): container images under proot, processes, apps. Per service the phones that carry it, whether a copy runs, memory of its processes (`ramMb`), port, copies, `address` of the running copies, the last events as `logs` | real; `cpu` is not measured and shown as a dash |
+| `programs[]` | besides the timers' rows: packages installed in the Linux toolbox of the phones, with the share of phones that have them | real |
+| `catalog[]` | ready-made services (`backend/workload-catalog.json` plus entries agents added): available, installing, installed | real |
+| `heal`, `discovery.pending` | nothing behind them yet | empty |
 | `live.copies` | state of the pool and of each member | real |
 | `live` | not part of the design contract: memory budget for models, cluster state, collector state, list of actions without a backend | real |
 
@@ -56,7 +59,7 @@ HANDOFF section 8, plus `{type: "notice", text}` which the adapter shows in the 
 
 | Action | Behaviour |
 |---|---|
-| `shell.run` | Runs one of the fixed read-only commands in `SHELL_COMMANDS` on the chosen verified devices. The request text selects an entry; it never reaches a shell. Reserved devices are skipped. |
+| `shell.run` | Runs one of the fixed read-only commands in `SHELL_COMMANDS` on the chosen verified devices. The request text selects an entry; it never reaches a shell. Reserved devices are skipped. `docker ps` lists the services on the phones from their state file. |
 | `model.load` | Starts the model where the calculator puts it (see below), context 2048. A CPU tuning measured at the last successful start (`state/dashboard-model-presets.json`) is reused only if the calculator picks that same single phone. Waits up to 30 s for the collector to list the phones as ready again after a stop. Refused while another model is loaded. |
 | `model.unload` | Stops the managed runtime if it is this model; if the model runs as copies, stops the copies. |
 | `model.setMode` | `shared` starts one whole copy on every phone that holds the model (see "Copies and balancer"); `solo` stops the copies and loads the model on one phone again. |
@@ -67,6 +70,8 @@ HANDOFF section 8, plus `{type: "notice", text}` which the adapter shows in the 
 | `schedule.toggle` | Starts or stops one of the four known user timers. Any other unit name is refused. |
 | `device.setMode` | `solo` keeps the phone out of new model plans, `shared` returns it. A phone that carries a model keeps it until the next load. |
 | `llm.prompt`, `llm.stop` | Handled in the adapter through the existing `POST /api/chat` stream; `temperature` 0–2 is now accepted there. |
+| `app.install`, `app.remove` | Set up a catalogue entry (`target`: a phone or `auto`, `replicas`) or remove the services made from it. |
+| `container.toggle`, `.restart`, `.scale`, `.migrate`, `.update`, `.autostart`, `.remove` | The same requests an agent sends to `/api/agent/services/...`, recorded with the name `operator`. A request that cannot be done comes back as a sentence in the notice bar. |
 | everything else | Answered with a notice that it is not connected yet. Nothing is changed. |
 
 ## Fit calculator
@@ -216,8 +221,17 @@ Module `backend/front_keeper.py`; shell runner in `backend/replica_pool.py`.
   carries `X-Cluster-Route` (`simple; <rule>` or `hard; <rule>`) and `X-Cluster-Model`; the page's chat says so when
   another model than the chosen one answered. The rule's counter counts requests that were moved.
 
+## Services and the agents' interface
+
+Since 5 December 2026 the page's Docker card, programme card and Apps tab show what `workloads.py` keeps on the phones, and every
+write route accepts an agent that names itself (`X-Cluster-Actor`) in place of the page's origin. Routes, service kinds, failover
+behaviour with measured times and the limits are in [AGENT-API.md](AGENT-API.md).
+Page patches 11 to 14 in `build_page.py`: a service row states measured memory, a long list of phones is shortened, the service table
+shows a dash for CPU, and the address of a service is the one its copies answer on (the design's sample host name is never shown).
+`live.js` shows the operator's names for phones in service rows and turns them back into ids for `container.migrate` and `app.install`.
+
 ## Not built yet
 
-Docker or app catalogue, discovery of new phones from the page, Wi-Fi Direct and NFC as
+Discovery of new phones from the page, Wi-Fi Direct and NFC as
 radio links, and the "one or exactly four requests per copy" mode. Evaluations: `research/multipath-links-research-20261204.md`
 and `research/container-runtime-research-20261204.md`.

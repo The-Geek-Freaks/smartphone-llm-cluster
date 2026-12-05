@@ -50,6 +50,15 @@ The licence texts are in `THIRD-PARTY-LICENSES.txt` next to the APKs.
 Manrope Project Authors (<https://github.com/googlefonts/manrope>), SIL Open
 Font License 1.1. The licence text is in `dashboard/static/OFL-Manrope.txt`.
 
+## proot, talloc, libandroid-shmem, busybox
+
+Nothing of these is in this repository. `workloads/fetch_runtime.sh` downloads them, with
+pinned checksums, and the controller puts them on the phones: proot (GPL-2.0-or-later),
+talloc (LGPL-3.0-or-later) and libandroid-shmem (BSD-3-Clause) as built by the Termux project
+(<https://packages.termux.dev>), and a statically linked busybox (GPL-2.0-only) from Alpine
+Linux (<https://alpinelinux.org>). Container images a service names are fetched from their
+registry when the service is set up; their licences are their own.
+
 ## Gradle wrapper
 
 `phone-agent/gradlew`, `phone-agent/gradlew.bat` and

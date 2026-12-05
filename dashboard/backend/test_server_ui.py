@@ -80,7 +80,7 @@ class ConsoleTests(unittest.TestCase):
             self.assertIn('Nicht ausgeführt', out[0]['text'])
             self.assertTrue(out[-1]['done'])
         out = self.run_with('docker ps', ['a'], adb)
-        self.assertIn('noch nicht eingerichtet', out[0]['text'])
+        self.assertEqual(out[0]['text'], 'Kein Dienst eingerichtet.')      # the list of services on the phones, read from their state
         self.assertTrue(out[-1]['done'])
         for argv in s.SHELL_COMMANDS.values():
             self.assertIsInstance(argv, tuple)

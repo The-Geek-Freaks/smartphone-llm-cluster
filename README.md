@@ -124,6 +124,26 @@ page loads three typefaces from Google Fonts when it is opened; remove the
 stylesheet link in `dashboard/design-v3-source/index.html` and rebuild if
 you do not want that.
 
+## Agents can run it
+
+Since 5 December 2026 the rack has an interface for AI agents, so the assistants that
+work for us can use it without a person at the dashboard. An agent names itself in a
+header, and every change it makes lands in a journal.
+
+- **The phones:** shell, a Linux toolbox per phone (Alpine under proot, `apk add` works), apps, files, logs.
+- **The models:** load, split, copies, chat. Everything the page can do.
+- **Services on the phones:** a container image, a process, an app or a set of packages, with copies.
+  A process that ends is started again (measured: back after about 30 s). A phone that is gone for two
+  minutes loses its copies to another phone (measured: replacement running after 123 s).
+- **Two programs answer the same paths**, and a command line works with both of them down. We stopped
+  each in turn and then both; the phones stayed controllable every time.
+
+This is not Docker: no phone is rooted, so a container shares the phone's network, has no limits and
+cannot open ports below 1024. On one Samsung phone proot is refused altogether and the toolbox is a
+busybox; a 32-bit phone needs an older Alpine because newer programs read its clock wrongly.
+Routes, service kinds and limits: [dashboard/AGENT-API.md](dashboard/AGENT-API.md). A skill text
+for the agents is built from [agent-skill/](agent-skill/).
+
 ## Quick start
 
 You need a Linux machine on the same network as the phones (a Raspberry Pi
@@ -245,7 +265,8 @@ Not measured.
 |---|---|
 | `fleet/`, `control/`, `bin/` | registry, leases and the adb command line for the phones |
 | `cluster/` | GGUF reader, layer planner and the start/stop state machine |
-| `dashboard/` | backend, page, contracts, tests and the deploy script with rollback |
+| `dashboard/` | backend, page, contracts, tests and the deploy script with rollback; `AGENT-API.md` is the agents' interface |
+| `workloads/`, `agent-skill/` | the script that fetches proot and busybox for the phones; the skill text agents get, and its builder |
 | `distai/` | our patch against DistAI, build notes, the worker build script, 32-bit worker patches |
 | `phone-agent/` | the agent app (Bluetooth heartbeat, Wi-Fi Direct, sensors) and its rollout scripts |
 | `benchmark/` | the task set, the measuring tools and the raw logs |

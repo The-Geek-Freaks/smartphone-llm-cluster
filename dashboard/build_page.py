@@ -61,6 +61,16 @@ PATCHES = [
     ('font-size: 12px; line-height: 18px; color: #EEF2F8">{{ n.id }}</span>\n<sc-if value="{{ n.tag }}" hint-placeholder-val="{{ false }}"><span style="padding: 0 6px;',
      'font-size: 12px; line-height: 18px; color: #EEF2F8; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap" title="{{ n.id }}">{{ n.id }}</span>\n'
      '<sc-if value="{{ n.tag }}" hint-placeholder-val="{{ false }}"><span style="flex-shrink: 0; white-space: nowrap; padding: 0 6px;'),
+    # 11 A service row states the memory its copies use (measured on the phones); the design's CPU figure is not measured.
+    ("stat: c.running ? 'CPU ' + Math.round(c.cpu) + ' %' : 'gestoppt',",
+     "stat: c.running ? (c.ramMb ? Math.round(c.ramMb) + ' MB' : 'läuft') : (c.busy || 'gestoppt'),"),
+    # 12 A service on many phones names two and counts the rest, so the name column keeps its room.
+    ("      image: c.image,\n      host: hostsText(c.hosts),",
+     "      image: c.image,\n      host: hostsText(c.hosts.length > 2 ? c.hosts.slice(0, 2).concat('+' + (c.hosts.length - 2)) : c.hosts),"),
+    # 13 The service table and the service detail have no measured CPU figure; a dash says so instead of "0 %".
+    ("cpu: c.running ? Math.round(c.cpu) + ' %' : '–',", "cpu: '–',", 2),
+    # 14 The address of a service is the one its copies really answer on; the design's sample host name is never shown.
+    ("addr: c.address || (c.port ? 'hosentasche-01.local:' + c.port : 'kein Port offen'),", "addr: c.address || 'kein Port offen',"),
     # 6 Live adapter: polling, chat stream, console, and real values in place of derived ones.
     ('</body>\n</html>', '<script src="/live.js"></script>\n</body>\n</html>'),
 ]

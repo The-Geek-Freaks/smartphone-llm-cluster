@@ -1,0 +1,16 @@
+[
+ {"id": "whoami", "name": "whoami", "category": "Test", "desc": "Kleiner Web-Dienst, der sagt, auf welchem Handy er läuft. Zum Ausprobieren von Replikaten und Umzug.",
+  "spec": {"kind": "container", "image": "traefik/whoami:v1.10", "command": ["--port", "8088"], "port": 8088, "ramMb": 32, "health": {"type": "http", "path": "/health"}}},
+ {"id": "redis", "name": "Redis", "category": "Daten", "desc": "Schneller Zwischenspeicher im Arbeitsspeicher, ohne Kennwort, nur fürs eigene Netz.",
+  "spec": {"kind": "container", "image": "redis:7-alpine", "entrypoint": [], "command": ["redis-server", "--protected-mode", "no", "--dir", "/data", "--save", ""], "port": 6379, "ramMb": 96}},
+ {"id": "nginx", "name": "nginx", "category": "Web", "desc": "Web-Server auf Port 8080. Eigene Seiten kommen als Dateien in den Datenordner des Dienstes.",
+  "spec": {"kind": "container", "image": "nginxinc/nginx-unprivileged:alpine", "port": 8080, "ramMb": 64, "health": {"type": "http", "path": "/"}}},
+ {"id": "netz-werkzeuge", "name": "Netz-Werkzeuge", "category": "Werkzeuge", "desc": "curl, jq und wget in der Linux-Umgebung jedes Handys.",
+  "spec": {"kind": "program", "packages": ["curl", "jq", "wget"]}},
+ {"id": "python", "name": "Python", "category": "Entwicklung", "desc": "Python 3 mit pip in der Linux-Umgebung jedes Handys.",
+  "spec": {"kind": "program", "packages": ["python3", "py3-pip"]}},
+ {"id": "ffmpeg", "name": "ffmpeg", "category": "Medien", "desc": "Video und Audio umwandeln, auf jedem Handy.",
+  "spec": {"kind": "program", "packages": ["ffmpeg"]}},
+ {"id": "rclone", "name": "rclone", "category": "Speicher", "desc": "Dateien mit anderen Speichern abgleichen.",
+  "spec": {"kind": "program", "packages": ["rclone"]}}
+]

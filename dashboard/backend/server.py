@@ -11,7 +11,7 @@ from adb import Adb, AdbError
 from fleet import physical_identity
 import thermal_policy as legacy_thermal
 import ui_contract
-import balancer, replica_pool, app_keeper, phone_signals, front_keeper, question_route
+import balancer, replica_pool, app_keeper, phone_signals, front_keeper, question_route, agent_api
 REG=Registry(ROOT/'state/registry.json')
 STATIC=Path(__file__).resolve().parent.parent/'static'
 HEADROOM=int(os.environ.get('DASHBOARD_HEADROOM_BYTES','1073741824'))
@@ -24,6 +24,7 @@ HISTORY=collections.defaultdict(lambda: collections.deque(maxlen=1440)); HISTORY
 MUTEX=threading.Lock(); CHAT=threading.BoundedSemaphore(2); ACTIVE_CHATS=set(); CLUSTER_OP_LOCK=threading.Lock(); CONTROL=None; CORE=None
 # Whole-model copies on several phones: POOL owns the phones, BALANCER picks the copy for each request.
 POOL=None; BALANCER=balancer.Balancer(); POOL_OP_LOCK=threading.Lock()
+AGENT=None   # the agents' interface and the services on the phones (agent_api.Api)
 
 def private_ip(ip): return ip.is_private or ip in ipaddress.ip_network('100.64.0.0/10')
 def safe_label(value):
@@ -2540,15 +2541,19 @@ def ui_snapshot():
         {'id':'screenOn','title':'Volle Leistung','when':'ein Handy den Bildschirm ausschaltet oder die Cluster-App nicht vorne ist','then':'Bildschirm dunkel gestellt an und App nach vorn, sonst bremst Android die Kerne','on':UI_SETTINGS.get('screenOn',False),'fired':fronted['attempts'],'lastTime':ui_contract.clock(fronted['last_attempt_at'])},
         {'id':'deepThink','title':'Gründlich nachdenken','when':'eine Frage an ein Modell mit Denkphase geht (Qwythos, Inkling)','then':'denkt es erst nach: bei kniffligen Aufgaben genauer, sonst rund zehnmal langsamer','on':UI_SETTINGS.get('deepThink',False),'fired':0,'lastTime':''},
         {'id':'quickRoute','title':'Schnelle Weiche','when':'eine kurze, einfache Frage kommt, während ein kleines Modell als Kopien und ein großes aufgeteilt läuft (oder umgekehrt)','then':'antwortet das kleine, schnelle Modell; alles andere geht an das große','on':UI_SETTINGS.get('quickRoute',False),'fired':QUICK_ROUTE['fired'],'lastTime':QUICK_ROUTE['last']}]
-    extras={'fit':fit,'solo':list(UI_SETTINGS['solo']),'control':control,'catalog':sorted(catalog,key=lambda m:str(m.get('id'))),'requests':[{k:v for k,v in r.items() if k!='_mono'} for r in log],'schedule':timers,'herdr':herdr,'rules':rules,'alerts':notices,
-        'mesh':{'rows':link_summary(data.get('devices',[]),private,ble),'latency':latency},'ble':ble,'history':history,'total':total,'tasks':tasks,
+    services=service_view(); everyone=[d['id'] for d in data.get('devices',[]) if isinstance(d,dict) and d.get('state')!='pending']
+    extras={'containers':services['containers'],'apps':services['apps'],'programs':[dict(p,hosts=ui_contract.host_list(p['hosts'],everyone)) for p in services['programs']],'fit':fit,'solo':list(UI_SETTINGS['solo']),'control':control,'catalog':sorted(catalog,key=lambda m:str(m.get('id'))),'requests':[{k:v for k,v in r.items() if k!='_mono'} for r in log],'schedule':timers,'herdr':herdr,'rules':rules,'alerts':notices,
+        'mesh':{'rows':link_summary(data.get('devices',[]),private,ble),'latency':latency},'ble':ble,'history':history,'total':total,'tasks':(tasks+services['tasks'])[:16],
         'lb':lb,'pool':pool,'copies':copies,'labels':device_labels(),'front':FRONT_KEEPER.records() if UI_SETTINGS.get('screenOn',False) else None,
-        'unavailable':['containers','catalog','heal','discovery']}
+        'unavailable':['heal','discovery']+([] if AGENT is not None else ['containers','catalog'])}
     return ui_contract.build(data,extras)
 
 def run_console(command,targets):
     argv=SHELL_COMMANDS.get(command)
-    if command=='docker ps': return [{'type':'shell.output','host':'','text':'Docker ist auf den Handys noch nicht eingerichtet.','done':False},{'type':'shell.output','done':True}]
+    if command=='docker ps':
+        rows=service_view()['containers']
+        listing='\n'.join('%-18s %-34s %-6s %s'%(str(c['name'])[:18],str(c['image'])[:34],'läuft' if c['running'] else 'steht',' '.join(c['hosts']) or '–') for c in rows) or 'Kein Dienst eingerichtet.'
+        return [{'type':'shell.output','host':'','text':listing,'done':False},{'type':'shell.output','done':True}]
     if argv is None:
         return [{'type':'shell.output','host':'','text':'Nicht ausgeführt. Die Konsole kennt nur feste Lesebefehle: '+', '.join(sorted(SHELL_COMMANDS)),'done':False},{'type':'shell.output','done':True}]
     with MUTEX:
@@ -2565,6 +2570,49 @@ def run_console(command,targets):
         return name,'\n'.join(lines[:40])[:4000] or '(keine Ausgabe)'
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: results=list(pool.map(one,names))
     return [{'type':'shell.output','host':n,'text':text,'done':False} for n,text in results]+[{'type':'shell.output','done':True}]
+
+SERVICE_ACTIONS=('app.install','app.remove','container.toggle','container.remove','container.restart','container.scale','container.migrate','container.update','container.autostart')
+SERVICE_ERRORS={'unknown_service':'Diesen Dienst gibt es nicht (mehr).','service_exists':'Der Dienst ist schon eingerichtet.','unknown_catalog_entry':'Diesen Eintrag gibt es nicht.',
+    'phones_are_fixed':'Der Dienst hat feste Handys; die Zahl der Replikate lässt sich nur bei freier Platzwahl ändern.','invalid_move':'Umzug nicht möglich: Quelle oder Ziel passt nicht.',
+    'not_installed':'Der Eintrag ist nicht eingerichtet.','service_is_being_removed':'Der Dienst wird gerade entfernt.','nothing_to_update':'Für diese Art Dienst gibt es kein Update.',
+    'invalid_replicas':'Erlaubt sind 1 bis 8 Replikate.','too_many_services':'Zu viele Dienste.','unknown_file':'Die Datei dazu fehlt auf dem Steuerrechner.'}
+def service_view():
+    # Services on the phones as the page shows them; empty when their state cannot be read.
+    if AGENT is None: return {'containers':[],'programs':[],'apps':[],'tasks':[]}
+    try: return AGENT.services.page()
+    except (OSError,ValueError,KeyError,TypeError): return {'containers':[],'programs':[],'apps':[],'tasks':[]}
+def service_action(kind,payload):
+    # A click on the page's service or catalogue controls. Returns a sentence for the operator when it was not done.
+    if AGENT is None: return 'Die Dienste-Verwaltung läuft nicht.'
+    services=AGENT.services; ident=payload.get('id'); who='operator'
+    if not isinstance(ident,str) or len(ident)>64: return 'Ungültige Angabe.'
+    try:
+        if kind=='app.install':
+            target=payload.get('target','auto'); replicas=payload.get('replicas',1)
+            if not isinstance(target,str) or type(replicas) is not int: return 'Ungültige Angabe.'
+            services.catalog_install(ident,who,target,min(8,max(1,replicas)))
+        elif kind=='app.remove': services.catalog_remove(ident,who)
+        elif kind=='container.toggle': services.set_running(ident,payload.get('on') is True,who)
+        elif kind=='container.remove': services.remove(ident,who)
+        elif kind=='container.restart': services.restart(ident,who)
+        elif kind=='container.scale': services.scale(ident,payload.get('replicas'),who)
+        elif kind=='container.migrate': services.migrate(ident,payload.get('from'),payload.get('to'),who)
+        elif kind=='container.update': services.update(ident,who)
+        else: services.set_autostart(ident,payload.get('on'),who)
+    except agent_api.workloads.WorkloadError as exc: return SERVICE_ERRORS.get(str(exc),'Nicht ausgeführt: '+(safe_label(str(exc)) or 'unbekannter Grund'))
+    except (OSError,TimeoutError): return 'Der Zustand der Dienste ließ sich nicht schreiben.'
+    return None
+def model_phones():
+    # Phones that carry a model right now; a new service prefers the others.
+    names=set()
+    if CONTROL is not None and CONTROL.data.get('state') in ('starting','active'): names.update(a['device_id'] for a in (CONTROL.data.get('plan') or {}).get('assignments') or [] if isinstance(a,dict) and isinstance(a.get('device_id'),str))
+    if POOL is not None and POOL.data.get('state') not in (None,'stopped'): names.update(POOL.data.get('members') or {})
+    return names
+def init_agent_api():
+    global AGENT
+    try: AGENT=agent_api.build(ROOT,REG,lock,'dashboard',busy=model_phones,cluster_up=lambda: True)
+    except (OSError,ValueError,TypeError,AttributeError) as exc:
+        AGENT=None; print('agent interface unavailable: '+type(exc).__name__,file=sys.stderr)
 
 UI_PENDING={
     'discovery.accept':'Neue Handys werden nach dem Anstecken geprüft und aufgenommen.','discovery.dismiss':'Kein erkanntes Gerät offen.','discovery.rescan':'Die Suche läuft dauerhaft.'}
@@ -2612,9 +2660,24 @@ class Handler(BaseHTTPRequestHandler):
     def allowed(self):
         try: return self.headers.get('Host','') in HOSTS and any(ipaddress.ip_address(self.client_address[0]) in n for n in PEERS)
         except ValueError: return False
+    def from_page_or_agent(self):
+        # A change comes from the page itself (same origin) or from an agent that names itself.
+        if self.headers.get_content_type()!='application/json': return False
+        if self.headers.get('Origin') in ('http://'+self.headers.get('Host',''),'https://'+self.headers.get('Host','')): return True
+        actor=AGENT.actor(self.headers) if AGENT is not None else None
+        if actor is not None: AGENT.note(actor,None,'POST '+self.path.split('?',1)[0],'accepted')
+        return actor is not None
+    def agent_request(self,method):
+        if AGENT is None: return self.reply(503,{'error':'agent_interface_unavailable'})
+        try: length=int(self.headers.get('Content-Length','0'))
+        except ValueError: return self.reply(400,{'error':'invalid_request'})
+        self.connection.settimeout(60)
+        status,body=AGENT.handle(method,self.path,self.headers,length,self.rfile)
+        agent_api.send(self,status,body)
     def do_GET(self):
         if not self.allowed(): return self.reply(403,{'error':'forbidden'})
         p=urlsplit(self.path)
+        if p.path==agent_api.PREFIX or p.path.startswith(agent_api.PREFIX+'/'): return self.agent_request('GET')
         if p.path=='/api/health': return self.reply(200,{'status':'ok','schema_version':1})
         if p.path=='/api/cluster/benchmark/capabilities':
             return self.reply(200,{'schema_version':1,'managed_only':True,'single_device':True,'max_tokens':128,'seed':1,'temperature':0,'actual_prompt_tokens':True,'actual_output_tokens':True,'prefill_decode_timings':True,'runtime_fingerprint':True,'exclusive_managed_lease':True,'instance_fence':True,'participant_telemetry':True,'start_operation_budget_seconds':1200,'start_client_timeout_seconds':1260,'start_deadline_semantics':'cooperative_monotonic','catalog_timeout_seconds':60})
@@ -2670,12 +2733,13 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         global RATE_SAVE_STATUS
         if not self.allowed(): return self.reply(403,{'error':'forbidden'})
+        if self.path.split('?',1)[0]==agent_api.PREFIX or self.path.startswith(agent_api.PREFIX+'/'): return self.agent_request('POST')
         if self.path=='/api/cluster/benchmark': return self.benchmark_post()
         if self.path in ('/api/cluster/plan','/api/cluster/start','/api/cluster/stop','/api/cluster/recover'): return self.cluster_post()
         if self.path=='/api/ui/action': return self.ui_action()
         if self.path in ('/api/pool/start','/api/pool/stop'): return self.pool_post()
         if self.path!='/api/chat': return self.reply(404,{'error':'not_found'})
-        if self.headers.get('Origin') not in ('http://'+self.headers.get('Host',''),'https://'+self.headers.get('Host','')) or self.headers.get_content_type()!='application/json': return self.reply(403,{'error':'forbidden'})
+        if not self.from_page_or_agent(): return self.reply(403,{'error':'forbidden'})
         try:
             size=int(self.headers.get('Content-Length','0'))
             if not 1<=size<=16384: raise ValueError()
@@ -2838,7 +2902,7 @@ class Handler(BaseHTTPRequestHandler):
             else: self.reply(*((problem[0],{'error':problem[1]}) if problem else (502,{'error':'upstream_error'})))
         except OSError: pass
     def pool_post(self):
-        if self.headers.get('Origin') not in ('http://'+self.headers.get('Host',''),'https://'+self.headers.get('Host','')) or self.headers.get_content_type()!='application/json': return self.reply(403,{'error':'forbidden'})
+        if not self.from_page_or_agent(): return self.reply(403,{'error':'forbidden'})
         try:
             size=int(self.headers.get('Content-Length','0'))
             if not 1<=size<=4096: raise ValueError()
@@ -2851,7 +2915,7 @@ class Handler(BaseHTTPRequestHandler):
         if problem: return self.reply(409,{'error':'refused','reason':problem})
         return self.reply(202,{'accepted':True})
     def ui_action(self):
-        if self.headers.get('Origin') not in ('http://'+self.headers.get('Host',''),'https://'+self.headers.get('Host','')) or self.headers.get_content_type()!='application/json': return self.reply(403,{'error':'forbidden'})
+        if not self.from_page_or_agent(): return self.reply(403,{'error':'forbidden'})
         try:
             size=int(self.headers.get('Content-Length','0'))
             if not 1<=size<=16384: raise ValueError()
@@ -2880,11 +2944,15 @@ class Handler(BaseHTTPRequestHandler):
             else: problem=set_timer(ident,payload.get('on')) if type(payload.get('on')) is bool else 'Ungültiger Schaltzustand.'
             if problem: ui_notice(problem,'warn'); return self.reply(200,[{'type':'notice','text':problem}])
             return self.reply(200,[])
+        if kind in SERVICE_ACTIONS:
+            problem=service_action(kind,payload)
+            if problem: ui_notice(problem,'warn'); return self.reply(200,[{'type':'notice','text':problem}])
+            return self.reply(200,[])
         if kind in UI_PENDING:
             ui_notice(UI_PENDING[kind]); return self.reply(200,[{'type':'notice','text':UI_PENDING[kind]}])
         return self.reply(200,[])
     def cluster_post(self):
-        if self.headers.get('Origin') not in ('http://'+self.headers.get('Host',''),'https://'+self.headers.get('Host','')) or self.headers.get_content_type()!='application/json': return self.reply(403,{'error':'forbidden'})
+        if not self.from_page_or_agent(): return self.reply(403,{'error':'forbidden'})
         try:
             size=int(self.headers.get('Content-Length','0'))
             if not 1<=size<=16384: raise ValueError()
@@ -2918,7 +2986,7 @@ class Handler(BaseHTTPRequestHandler):
             if deadline_assigned: CONTROL.operation_deadline=None
             CLUSTER_OP_LOCK.release()
     def benchmark_post(self):
-        if self.headers.get('Origin') not in ('http://'+self.headers.get('Host',''),'https://'+self.headers.get('Host','')) or self.headers.get_content_type()!='application/json': return self.reply(403,{'error':'forbidden'})
+        if not self.from_page_or_agent(): return self.reply(403,{'error':'forbidden'})
         try:
             size=int(self.headers.get('Content-Length','0'))
             if not 1<=size<=1024: raise ValueError()
@@ -2998,7 +3066,10 @@ class Handler(BaseHTTPRequestHandler):
         finally:
             monitor_stop.set(); CLUSTER_OP_LOCK.release()
     def do_OPTIONS(self): self.reply(405,{'error':'method_not_allowed'})
-    def do_PUT(self): self.reply(405,{'error':'method_not_allowed'})
+    def do_PUT(self):
+        # Uploads and deletions exist only in the agents' interface.
+        if self.allowed() and self.path.startswith(agent_api.PREFIX+'/'): return self.agent_request(self.command)
+        self.reply(405,{'error':'method_not_allowed'})
     do_DELETE=do_PUT; do_PATCH=do_PUT
 
 if __name__=='__main__':
@@ -3006,6 +3077,7 @@ if __name__=='__main__':
     if CONTROL is not None and CONTROL.data.get('state')=='active': remember_model_preset(CONTROL.data.get('plan'))
     load_ui_settings()
     init_replica_pool()
+    init_agent_api()
     LAST_RATE.update(load_last_rates())
     NAME_CACHE.update(load_names())
     addresses=os.environ.get('DASHBOARD_BIND','100.64.0.10,192.168.1.10').split(','); port=int(os.environ.get('DASHBOARD_PORT','47832'))
@@ -3018,6 +3090,7 @@ if __name__=='__main__':
     threading.Thread(target=pool_watch_loop,daemon=True).start()
     threading.Thread(target=ble_loop,daemon=True).start()
     load_front_old(); threading.Thread(target=front_loop,daemon=True).start()
+    if AGENT is not None: threading.Thread(target=AGENT.services.loop,daemon=True).start()
     for server in servers[1:]: threading.Thread(target=server.serve_forever,daemon=True).start()
     servers[0].serve_forever()
 

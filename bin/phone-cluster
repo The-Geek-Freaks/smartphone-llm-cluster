@@ -1,0 +1,3 @@
+#!/bin/sh
+# The agents' command line for the phone cluster. See: phone-cluster --help
+exec /usr/bin/python3 -B "$HOME/.local/share/phone-cluster/dashboard/backend/cluster_cli.py" "$@"

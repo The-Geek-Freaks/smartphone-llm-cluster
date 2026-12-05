@@ -62,6 +62,7 @@
       data.mesh.latency = latency;
     }
     (data.programs || []).forEach(function (p) { p.hosts = (p.hosts || []).map(name); });
+    (data.containers || []).forEach(function (c) { c.hosts = (c.hosts || []).map(name); c.logs = (c.logs || []).map(text); });
     (data.tasks || []).forEach(function (t) { t.title = text(t.title); t.target = text(t.target); });
     (data.alerts || []).forEach(function (a) { a.text = text(a.text); });
     if (data.live && data.live.copies) (data.live.copies.members || []).forEach(function (m) { m.id = name(m.id); });
@@ -191,6 +192,8 @@
 
   function post(type, payload) {
     if (/^device\./.test(type) && toId[payload.id]) payload = Object.assign({}, payload, { id: toId[payload.id] });
+    if (type === 'container.migrate') payload = Object.assign({}, payload, { from: toId[payload.from] || payload.from, to: toId[payload.to] || payload.to });
+    if (type === 'app.install' && toId[payload.target]) payload = Object.assign({}, payload, { target: toId[payload.target] });
     if (type === 'shell.run' && Array.isArray(payload.targets)) payload = Object.assign({}, payload, { targets: payload.targets.map(function (t) { return toId[t] || t; }) });
     fetch('/api/ui/action', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: type, payload: payload }) })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
