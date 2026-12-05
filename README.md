@@ -5,6 +5,7 @@
 # smartphone-llm-cluster
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Release with ready-built APKs](https://img.shields.io/github/v/release/The-Geek-Freaks/smartphone-llm-cluster?label=release%20with%20APKs)](https://github.com/The-Geek-Freaks/smartphone-llm-cluster/releases/latest)
 [![Phones: 9 Android, no root](https://img.shields.io/badge/phones-9%20Android%2C%20no%20root-3ddc84.svg)](docs/HARDWARE.md)
 [![Built on DistAI and llama.cpp RPC](https://img.shields.io/badge/built%20on-DistAI%20%2B%20llama.cpp%20RPC-success.svg)](distai/README.md)
 [![Controller: Python standard library](https://img.shields.io/badge/controller-Python%203.11%2C%20stdlib%20only-informational.svg)](docs/BUILD-YOUR-OWN.md)
@@ -144,9 +145,11 @@ at least two phones with 4 GB of memory or more.
        python3 fleet/fleet.py --registry state/registry.json enroll Phone01 192.168.1.23:39541
 
 3. **Install the app** on every phone and open it once. An opened app is a
-   worker. Building the patched app: [distai/README.md](distai/README.md).
+   worker. The patched app is attached to the
+   [release](https://github.com/The-Geek-Freaks/smartphone-llm-cluster/releases/latest)
+   as a debug build; building it yourself: [distai/README.md](distai/README.md).
 
-       python3 fleet/fleet.py --registry state/registry.json install Phone01 /path/to/DistAI.apk --replace
+       python3 fleet/fleet.py --registry state/registry.json install Phone01 DistAI-cluster-v0.1.0-debug.apk --replace
 
 4. **Fetch a model** to the controller and to the phones that should hold it
    ([models/README.md](models/README.md) has addresses and checksums):
@@ -243,7 +246,7 @@ Not measured.
 | `fleet/`, `control/`, `bin/` | registry, leases and the adb command line for the phones |
 | `cluster/` | GGUF reader, layer planner and the start/stop state machine |
 | `dashboard/` | backend, page, contracts, tests and the deploy script with rollback |
-| `distai/` | our patch against DistAI, build notes, 32-bit worker patches |
+| `distai/` | our patch against DistAI, build notes, the worker build script, 32-bit worker patches |
 | `phone-agent/` | the agent app (Bluetooth heartbeat, Wi-Fi Direct, sensors) and its rollout scripts |
 | `benchmark/` | the task set, the measuring tools and the raw logs |
 | `reconnect/` | the timer that brings lost phones and workers back |
@@ -259,8 +262,9 @@ of them in German. `docs/` is the part written for readers.
 The phone app is [DistAI](https://github.com/alex8819/DistAi) by its
 contributors (MIT). Inference is [llama.cpp](https://github.com/ggml-org/llama.cpp)
 (MIT). This repository holds no copy of either: our changes to DistAI are a
-patch you apply to its source. The dashboard page uses the Manrope typeface
-(SIL Open Font License). Details: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+patch you apply to its source. The APKs attached to the release are built
+from both and carry their licences. The dashboard page uses the Manrope
+typeface (SIL Open Font License). Details: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Everything else here, the page design included, was made for this rack and
 is MIT-licensed ([LICENSE](LICENSE)). No model file is distributed; each

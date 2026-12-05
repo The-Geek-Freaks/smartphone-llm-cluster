@@ -1,5 +1,5 @@
 diff --git a/app/build.gradle.kts b/app/build.gradle.kts
-index 4761ba1..dde9068 100644
+index 3573e11..efed18c 100644
 --- a/app/build.gradle.kts
 +++ b/app/build.gradle.kts
 @@ -13,7 +13,7 @@ android {
@@ -12,7 +12,7 @@ index 4761ba1..dde9068 100644
  
      buildTypes {
 diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
-index 8026aa7..8239e2f 100644
+index 3aa8376..30a6ae1 100644
 --- a/app/src/main/AndroidManifest.xml
 +++ b/app/src/main/AndroidManifest.xml
 @@ -10,11 +10,13 @@
@@ -250,7 +250,7 @@ index 0000000..7c6f71c
 +    }
 +}
 diff --git a/app/src/main/java/com/distai/app/Discovery.kt b/app/src/main/java/com/distai/app/Discovery.kt
-index 8c2498f..af0da06 100644
+index 7be25f4..5633fc5 100644
 --- a/app/src/main/java/com/distai/app/Discovery.kt
 +++ b/app/src/main/java/com/distai/app/Discovery.kt
 @@ -11,7 +11,7 @@ import java.net.Socket
@@ -356,7 +356,7 @@ index 0000000..eb172a0
 +    }
 +}
 diff --git a/app/src/main/java/com/distai/app/MainActivity.kt b/app/src/main/java/com/distai/app/MainActivity.kt
-index f55fc53..d311fe0 100644
+index 26e59a8..5ad35ef 100644
 --- a/app/src/main/java/com/distai/app/MainActivity.kt
 +++ b/app/src/main/java/com/distai/app/MainActivity.kt
 @@ -62,7 +62,7 @@ class MainActivity : Activity() {
@@ -450,7 +450,7 @@ index f55fc53..d311fe0 100644
                      putExtra(NodeService.EXTRA_MODEL, model.path)
                      putExtra(NodeService.EXTRA_CTX, ctx)
 diff --git a/app/src/main/java/com/distai/app/Native.kt b/app/src/main/java/com/distai/app/Native.kt
-index e8a7e5e..a2dbc1f 100644
+index d48548c..8aaf471 100644
 --- a/app/src/main/java/com/distai/app/Native.kt
 +++ b/app/src/main/java/com/distai/app/Native.kt
 @@ -9,10 +9,11 @@ import java.net.NetworkInterface
@@ -526,7 +526,7 @@ index e8a7e5e..a2dbc1f 100644
          val am = ctx.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
          val mi = ActivityManager.MemoryInfo().also { am.getMemoryInfo(it) }
 diff --git a/app/src/main/java/com/distai/app/NodeService.kt b/app/src/main/java/com/distai/app/NodeService.kt
-index a373935..8690cc1 100644
+index fac986e..e51eb47 100644
 --- a/app/src/main/java/com/distai/app/NodeService.kt
 +++ b/app/src/main/java/com/distai/app/NodeService.kt
 @@ -13,6 +13,8 @@ import android.net.nsd.NsdServiceInfo
@@ -938,7 +938,7 @@ index a373935..8690cc1 100644
              .setSmallIcon(R.drawable.ic_launcher)
              .setContentIntent(pi)
 diff --git a/app/src/main/java/com/distai/app/NodeState.kt b/app/src/main/java/com/distai/app/NodeState.kt
-index 7160ce3..ec46396 100644
+index 1ae0211..93f3611 100644
 --- a/app/src/main/java/com/distai/app/NodeState.kt
 +++ b/app/src/main/java/com/distai/app/NodeState.kt
 @@ -5,6 +5,7 @@ import android.os.Looper
@@ -984,7 +984,7 @@ index 0000000..a3d6ca4
 +    }
 +}
 diff --git a/app/src/main/java/com/distai/app/SelfBench.kt b/app/src/main/java/com/distai/app/SelfBench.kt
-index e298ebb..606d9a4 100644
+index a65a6db..1800587 100644
 --- a/app/src/main/java/com/distai/app/SelfBench.kt
 +++ b/app/src/main/java/com/distai/app/SelfBench.kt
 @@ -16,7 +16,7 @@ import kotlin.concurrent.thread
@@ -997,7 +997,7 @@ index e298ebb..606d9a4 100644
      /** ultimo risultato (anche quello salvato dall'avvio precedente, finché il nuovo non è pronto) */
      @Volatile var result: JSONObject? = null
 diff --git a/app/src/main/java/com/distai/app/StatusServer.kt b/app/src/main/java/com/distai/app/StatusServer.kt
-index 67e58a6..4c69e94 100644
+index d7a36a7..f25100c 100644
 --- a/app/src/main/java/com/distai/app/StatusServer.kt
 +++ b/app/src/main/java/com/distai/app/StatusServer.kt
 @@ -20,9 +20,9 @@ import kotlin.concurrent.thread

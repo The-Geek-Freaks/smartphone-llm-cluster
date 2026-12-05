@@ -100,10 +100,17 @@ storage, battery and thermal state.
 
 ## 5. Install the apps
 
-**DistAI with our patch** is required. Build it as described in
-[distai/README.md](../distai/README.md), then
+**DistAI with our patch** is required. Take
+`DistAI-cluster-v0.1.0-debug.apk` from the
+[release](https://github.com/The-Geek-Freaks/smartphone-llm-cluster/releases/latest)
+and check it against `SHA256SUMS` there, or build it as described in
+[distai/README.md](../distai/README.md). Then
 
-    fleet install Phone01 /path/to/app-debug.apk --replace
+    fleet install Phone01 DistAI-cluster-v0.1.0-debug.apk --replace
+
+The release APK is a debug build signed with our debug key. If another
+build of DistAI is on the phone, uninstall that first; what that means is
+in [distai/README.md](../distai/README.md).
 
 Open the app once on the phone. It starts a foreground service with the
 RPC worker (port 50052) and a status page (port 50053). Take it out of
@@ -111,9 +118,12 @@ battery optimisation now.
 
 **The agent app** ([phone-agent/](../phone-agent/README.md)) is optional.
 It sends a Bluetooth heartbeat, so the dashboard still sees a phone that
-has lost wireless debugging, and it can open a Wi-Fi Direct group. Build it
-with `./gradlew assembleDebug` in `phone-agent/`, roll it out with
-`phone-agent/ops/ble_rollout.sh`.
+has lost wireless debugging, and it can open a Wi-Fi Direct group. It is
+in the same release as `HerdPhoneAgent-v9-debug.apk`; to build it, run
+`./gradlew assembleDebug` in `phone-agent/`. Roll it out with
+`phone-agent/ops/ble_rollout.sh`. The app can do more than the heartbeat
+(sensors, screen control through Android's accessibility service once you
+switch that on by hand): read its README before you install it.
 
 Check: the phone answers.
 
@@ -210,8 +220,9 @@ On some phones the app's CPU group excludes the fastest cores whatever you
 do, or the screen must stay dark. For such a phone the dashboard can start
 the model server from the adb shell instead of inside the app:
 
-1. Copy the server binary of your DistAI build to the phone and make it
-   executable. It is `app/src/main/jniLibs/arm64-v8a/libllamaserver_<variant>.so`.
+1. Copy the server binary to the phone and make it executable. It is
+   `lib/arm64-v8a/libllamaserver_<variant>.so` inside the APK (an APK is a
+   ZIP file), or `app/src/main/jniLibs/arm64-v8a/` in a DistAI source tree.
 
        adb -s <phone> push libllamaserver_v86.so /data/local/tmp/llama-server
        adb -s <phone> shell chmod 755 /data/local/tmp/llama-server

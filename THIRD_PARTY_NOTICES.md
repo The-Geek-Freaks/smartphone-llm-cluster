@@ -24,6 +24,26 @@ and `distai/armv7/` holds `rpc-32bit-bounds.patch` and
 RPC server and quote lines of it for context; those lines remain under
 llama.cpp's licence.
 
+## Release downloads
+
+The repository itself holds no binary. The APKs attached to a release do:
+
+- `DistAI-cluster-…-debug.apk` is DistAI (MIT, DistAI contributors) built
+  from commit `b1c1710` with `distai/distai-cluster.patch`. It contains
+  upstream's prebuilt llama.cpp server binaries and RPC worker binaries we
+  built from llama.cpp commit `69f201a` with the patches named above (MIT,
+  The ggml authors). The server binaries include libraries that llama.cpp
+  carries along: nlohmann/json and cpp-httplib (MIT), stb_image (MIT or
+  public domain) and possibly miniaudio (public domain or MIT No
+  Attribution). The worker binaries link the LLVM C++ runtime of the Android NDK
+  statically (Apache License 2.0 with LLVM exceptions). The app code
+  includes the Kotlin standard library, kotlinx.coroutines and AndroidX
+  libraries (Apache License 2.0).
+- `HerdPhoneAgent-…-debug.apk` is our own app from `phone-agent/` (MIT) with
+  the Kotlin standard library (Apache License 2.0).
+
+The licence texts are in `THIRD-PARTY-LICENSES.txt` next to the APKs.
+
 ## Manrope
 
 `dashboard/static/manrope.woff2` is the Manrope typeface, Copyright 2018 The
